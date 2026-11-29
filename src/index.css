@@ -1,0 +1,1113 @@
+
+@import "tailwindcss";
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==============================
+   PUBLIC WEBSITE LAYOUT
+============================== */
+
+.public-layout {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+
+.public-layout main {
+  flex: 1;
+  width: 100%;
+}
+
+/* ==============================
+   WEBSITE HEADER
+============================== */
+
+.site-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(55px, 8vw, 135px) 14% 35px;
+  background: #000;
+}
+
+/* ==============================
+   LOGO
+============================== */
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand-symbol {
+  width: 72px;
+  height: 90px;
+  background: #ed1725;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 30px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.brand-content h1 {
+  font-size: 30px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+}
+
+.brand-content p {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #fff;
+  margin-top: 5px;
+}
+
+/* ==============================
+   SOCIAL MEDIA
+============================== */
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.social-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #333;
+  color: #ccc;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.social-icon:hover {
+  background: #ed1725;
+  color: #fff;
+}
+
+/* ==============================
+   HOME PAGE
+============================== */
+
+.home-page {
+  min-height: 450px;
+  height: 100%;
+  background: #000;
+  position: relative;
+}
+
+/* ==============================
+   INNER PAGES
+============================== */
+
+.inner-page {
+  width: 100%;
+  min-height: 500px;
+  padding: 65px 14%;
+  color: #fff;
+}
+
+.inner-page h1 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.inner-page p {
+  font-size: 16px;
+  color: #ccc;
+  line-height: 1.7;
+}
+
+/* ==============================
+   WEBSITE FOOTER
+============================== */
+
+.site-footer {
+  width: 100%;
+  height: 150px;
+  background: #000;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* ==============================
+   CITY SKYLINE
+============================== */
+
+.skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.skyline svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==============================
+   FOOTER CONTENT
+============================== */
+
+.footer-content {
+  position: absolute;
+  width: 100%;
+  bottom: 12px;
+  left: 0;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+}
+
+/* ==============================
+   FOOTER NAVIGATION
+============================== */
+
+.site-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-item a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.nav-item a:hover {
+  color: #000;
+}
+
+.nav-item a.active {
+  color: #fff;
+}
+
+.nav-item span {
+  color: #fff;
+}
+
+.footer-content p {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 35px;
+    padding: 55px 6% 25px;
+  }
+
+  .brand-symbol {
+    width: 58px;
+    height: 72px;
+    font-size: 16px;
+  }
+
+  .brand-content h1 {
+    font-size: 23px;
+  }
+
+  .brand-content p {
+    font-size: 8px;
+  }
+
+  .social-links {
+    gap: 8px;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .inner-page {
+    padding: 55px 6%;
+    min-height: 450px;
+  }
+
+  .inner-page h1 {
+    font-size: 32px;
+  }
+
+  .site-footer {
+    height: 120px;
+  }
+
+  .site-navigation {
+    font-size: 9px;
+    gap: 4px;
+  }
+
+  .nav-item {
+    gap: 4px;
+  }
+
+  .footer-content {
+    bottom: 10px;
+  }
+
+  .footer-content p {
+    font-size: 8px;
+  }
+
+}
+
+
+/* ==============================
+   CONTACT PAGE
+============================== */
+
+.contact-page {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  padding: 55px 14% 100px;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.contact-heading {
+  margin-bottom: 45px;
+}
+
+.section-label {
+  color: #ed1725;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.contact-heading h1 {
+  font-size: clamp(34px, 5vw, 55px);
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.contact-heading h1 span {
+  color: #ed1725;
+}
+
+.contact-heading > p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+/* Two Column Layout */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.4fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* Contact Information */
+
+.contact-info-card {
+  background: #151515;
+  border: 1px solid #292929;
+  padding: 35px;
+  border-radius: 10px;
+}
+
+.contact-info-card h2,
+.contact-form-card h2 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.contact-info-description,
+.form-description {
+  color: #999;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.contact-info-icon {
+  min-width: 45px;
+  height: 45px;
+  background: rgba(237, 23, 37, 0.12);
+  color: #ed1725;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.contact-info-item h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.contact-info-item p {
+  font-size: 13px;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+/* Contact Form */
+
+.contact-form-card {
+  background: #151515;
+  border: 1px solid #292929;
+  padding: 35px;
+  border-radius: 10px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  color: #eee;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: #090909;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  padding: 14px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input {
+  height: 48px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #ed1725;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #777;
+}
+
+/* Submit Button */
+
+.contact-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px;
+  background: #ed1725;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.contact-submit:hover {
+  background: #c90e1a;
+}
+
+.contact-notice {
+  background: #292929;
+  color: #fff;
+  border-left: 3px solid #ed1725;
+  padding: 13px;
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+  .contact-page {
+    padding: 45px 6% 65px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 25px 20px;
+  }
+
+  .contact-heading {
+    margin-bottom: 30px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+}
+
+
+
+/* ==============================
+   ABOUT PAGE
+============================== */
+
+.about-page {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  padding: 55px 14% 100px;
+}
+
+.about-hero {
+  max-width: 750px;
+  margin-bottom: 75px;
+}
+
+.about-hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.about-hero h1 span,
+.about-intro-content h2 span,
+.services-heading h2 span {
+  color: #ed1725;
+}
+
+.about-hero p {
+  max-width: 650px;
+  color: #aaa;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Company Introduction */
+
+.about-intro {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 45px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+
+.about-intro-content h2 {
+  font-size: 34px;
+  line-height: 1.3;
+  margin: 15px 0 25px;
+}
+
+.about-intro-content p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-highlight {
+  background: #171717;
+  border: 1px solid #303030;
+  border-left: 4px solid #ed1725;
+  border-radius: 10px;
+  padding: 35px;
+}
+
+.about-highlight svg {
+  color: #ed1725;
+  margin-bottom: 22px;
+}
+
+.about-highlight h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.about-highlight p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Mission and Vision */
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 85px;
+}
+
+.value-card {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  padding: 35px;
+  transition: 0.3s ease;
+}
+
+.value-card:hover {
+  border-color: #ed1725;
+  transform: translateY(-4px);
+}
+
+.value-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(237, 23, 37, 0.12);
+  color: #ed1725;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  margin-bottom: 22px;
+}
+
+.value-card h3 {
+  font-size: 22px;
+  margin-bottom: 13px;
+}
+
+.value-card p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Services */
+
+.services-heading {
+  margin-bottom: 30px;
+}
+
+.services-heading h2 {
+  font-size: 36px;
+  margin-top: 12px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  padding: 28px;
+  transition: 0.3s ease;
+}
+
+.service-card:hover {
+  border-color: #ed1725;
+  transform: translateY(-4px);
+}
+
+.service-icon {
+  color: #ed1725;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* About Responsive */
+
+@media (max-width: 900px) {
+  .about-page {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .about-page {
+    padding: 45px 6% 65px;
+  }
+
+  .about-hero {
+    margin-bottom: 50px;
+  }
+
+  .about-intro {
+    gap: 25px;
+    margin-bottom: 55px;
+  }
+
+  .about-intro-content h2 {
+    font-size: 28px;
+  }
+
+  .about-values {
+    grid-template-columns: 1fr;
+    margin-bottom: 55px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .value-card,
+  .service-card,
+  .about-highlight {
+    padding: 25px;
+  }
+}
+
+
+
+
+/* =================================
+   SKY TRACKER - CLIENT PORTFOLIO
+   BRAND COLORS: BLACK / RED / WHITE
+================================= */
+
+.clients-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #000000;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top Brand Red Line */
+
+.clients-top-gradient {
+  width: 100%;
+  height: 6px;
+  background: #ed1725;
+}
+
+/* Main Container */
+
+.clients-shell {
+  width: calc(100% - 80px);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 55px 0 45px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Background Typography */
+
+.clients-watermark {
+  position: absolute;
+  top: -105px;
+  left: -90px;
+  font-size: clamp(250px, 38vw, 570px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.09em;
+
+  color: rgba(237, 23, 37, 0.045);
+
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+
+/* Header Area */
+
+.clients-intro {
+  min-height: 145px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Breadcrumb */
+
+.clients-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 12px;
+
+  color: #cccccc;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.clients-breadcrumb a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.clients-breadcrumb a:hover {
+  color: #ed1725;
+}
+
+.clients-breadcrumb span {
+  color: #ed1725;
+}
+
+/* Big Heading */
+
+.clients-heading {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.clients-heading span {
+  display: block;
+  color: #ffffff;
+  font-size: clamp(48px, 8vw, 112px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+/* Logo Grid */
+
+.clients-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+
+  border-top: 1px solid #333333;
+  border-left: 1px solid #333333;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* Individual Logo Cell */
+
+.client-logo-cell {
+  min-width: 0;
+  min-height: 135px;
+  padding: 22px 15px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #101010;
+
+  border-right: 1px solid #333333;
+  border-bottom: 1px solid #333333;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.client-logo-cell:hover {
+  background: #1b080a;
+  border-color: #ed1725;
+}
+
+/* Actual Client Logo Images */
+
+.client-logo-image {
+  display: block;
+  max-width: 85%;
+  max-height: 58px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Temporary Wordmarks */
+
+.client-wordmark {
+  display: inline-block;
+
+  color: #ffffff;
+
+  font-size: clamp(13px, 1.4vw, 20px);
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
+}
+
+/* Different Placeholder Logo Styles */
+
+.wordmark-style-1 {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.wordmark-style-2 {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.wordmark-style-3 {
+  font-family: Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.wordmark-style-4 {
+  font-family: 'Trebuchet MS', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.wordmark-style-5 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Bottom Caption */
+
+.clients-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 22px;
+
+  color: #999999;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* Right Caption Red */
+
+.clients-caption span:last-child {
+  color: #ed1725;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+
+  .clients-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .clients-heading span {
+    font-size: clamp(48px, 7vw, 85px);
+  }
+
+  .client-logo-cell {
+    min-height: 125px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .clients-shell {
+    width: calc(100% - 40px);
+    padding-top: 40px;
+  }
+
+  .clients-intro {
+    flex-direction: column;
+    min-height: 165px;
+    gap: 25px;
+  }
+
+  .clients-heading {
+    text-align: left;
+  }
+
+  .clients-heading span {
+    font-size: clamp(43px, 9vw, 70px);
+  }
+
+  .clients-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .client-logo-cell {
+    min-height: 115px;
+    padding: 15px 8px;
+  }
+
+  .client-logo-image {
+    max-width: 90%;
+    max-height: 45px;
+  }
+
+  .clients-watermark {
+    top: 30px;
+    left: -30px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .clients-shell {
+    width: calc(100% - 28px);
+    padding-top: 30px;
+  }
+
+  .clients-intro {
+    min-height: 140px;
+  }
+
+  .clients-breadcrumb {
+    font-size: 9px;
+    gap: 8px;
+  }
+
+  .clients-heading span {
+    font-size: 42px;
+  }
+
+  .clients-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .client-logo-cell {
+    min-height: 105px;
+    padding: 12px 7px;
+  }
+
+  .client-wordmark {
+    font-size: 13px;
+  }
+
+  .clients-caption {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
+}
