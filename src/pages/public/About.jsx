@@ -1,177 +1,103 @@
+import { useEffect, useState } from 'react';
+import api from '../../services/api';
+import AboutHero from '../../components/about/AboutHero';
+import WhoWeAre from '../../components/about/WhoWeAre';
+import WhatWeDo from '../../components/about/WhatWeDo';
 
-import {
-    Target,
-    Eye,
-    Users,
-    Lightbulb,
-    Megaphone,
-    Handshake,
-  } from 'lucide-react'
-  
-  const services = [
-    {
-      icon: Megaphone,
-      title: 'Event Activation',
-      description:
-        'Engaging event experiences and brand activation activities.',
-    },
-    {
-      icon: Users,
-      title: 'Brand Engagement',
-      description:
-        'Creating meaningful connections between brands and audiences.',
-    },
-    {
-      icon: Handshake,
-      title: 'Distribution',
-      description:
-        'Supporting brand distribution and promotional activities.',
-    },
-  ]
-  
-  function About() {
-    return (
-      <section className="about-page">
-  
-        {/* Page Heading */}
-        <div className="about-hero">
-  
-          <span className="section-label">WHO WE ARE</span>
-  
-          <h1>
-            About <span>Sky Tracker</span>
-          </h1>
-  
-          <p>
-            We believe in creating meaningful brand experiences
-            through creativity, engagement and effective execution.
-          </p>
-  
-        </div>
-  
-        {/* Company Introduction */}
-        <div className="about-intro">
-  
-          <div className="about-intro-content">
-  
-            <span className="section-label">
-              OUR COMPANY
-            </span>
-  
-            <h2>
-              Turning Ideas Into
-              <span> Experiences.</span>
-            </h2>
-  
-            <p>
-              Sky Tracker Limited focuses on event activation,
-              brand engagement and distribution activities.
-              Our goal is to help brands connect with their
-              audiences through effective communication
-              and execution.
-            </p>
-  
-            <p>
-              We believe that every brand has a story worth
-              sharing, and every successful campaign begins
-              with a clear vision and a dedicated team.
-            </p>
-  
-          </div>
-  
-          <div className="about-highlight">
-  
-            <Lightbulb size={42} />
-  
-            <h3>
-              Creativity Meets Execution
-            </h3>
-  
-            <p>
-              Building memorable experiences through thoughtful
-              planning and practical execution.
-            </p>
-  
-          </div>
-  
-        </div>
-  
-        {/* Mission and Vision */}
-        <div className="about-values">
-  
-          <div className="value-card">
-  
-            <div className="value-icon">
-              <Target size={28} />
-            </div>
-  
-            <h3>Our Mission</h3>
-  
-            <p>
-              To support brands through creative activation,
-              meaningful engagement and effective distribution.
-            </p>
-  
-          </div>
-  
-          <div className="value-card">
-  
-            <div className="value-icon">
-              <Eye size={28} />
-            </div>
-  
-            <h3>Our Vision</h3>
-  
-            <p>
-              To build lasting brand experiences through
-              innovation, commitment and collaboration.
-            </p>
-  
-          </div>
-  
-        </div>
-  
-        {/* Services */}
-        <div className="about-services">
-  
-          <div className="services-heading">
-            <span className="section-label">
-              WHAT WE DO
-            </span>
-  
-            <h2>
-              Our <span>Services</span>
-            </h2>
-          </div>
-  
-          <div className="services-grid">
-  
-            {services.map((service) => {
-  
-              const Icon = service.icon
-  
-              return (
-                <div className="service-card" key={service.title}>
-  
-                  <div className="service-icon">
-                    <Icon size={28} />
-                  </div>
-  
-                  <h3>{service.title}</h3>
-  
-                  <p>{service.description}</p>
-  
-                </div>
-              )
-            })}
-  
-          </div>
-  
-        </div>
-  
-      </section>
-    )
+const DEFAULT_ABOUT = {
+  general: {
+    seo_title: 'About Us | Sky Tracker BD',
+    background_color: '#000000',
+    content_width: '1200px',
+    section_spacing: 64
+  },
+  about_hero: {
+    visible: true,
+    heading_first: 'ABOUT',
+    heading_second: 'SKY TRACKER',
+    subtitle: 'Innovative Solutions. Lasting Impact.',
+    heading_color: '#FFFFFF',
+    accent_color: '#ED1725',
+    subtitle_color: '#FFFFFF',
+    height: '400px',
+    background_image: '/assets/about-defaults/about-hero.png',
+    background_position_x: 'right',
+    background_position_y: 'center',
+    overlay_opacity: 0.35,
+    show_diagonal_accent: true
+  },
+  who_we_are: {
+    visible: true,
+    order: 1,
+    icon: 'Target',
+    image_url: '',
+    heading: 'WHO WE ARE',
+    paragraphs: [
+      'Sky Tracker is a leading event activation and distribution company, dedicated to delivering creative and effective solutions that connect brands with their audience.',
+      'With a passion for innovation and a commitment to excellence, we help businesses grow and make an impact.'
+    ],
+    text_color: '#FFFFFF',
+    icon_color: '#ED1725'
+  },
+  what_we_do: {
+    visible: true,
+    order: 2,
+    icon: 'Lightbulb',
+    image_url: '',
+    heading: 'WHAT WE DO',
+    paragraphs: [
+      'We specialize in event activation, brand distribution and creative marketing solutions that help our clients achieve their goals.',
+      'From nationwide retail distribution to high-impact brand activations, our team executes every campaign with precision.'
+    ],
+    text_color: '#FFFFFF',
+    icon_color: '#ED1725'
   }
-  
-  export default About
-  
+};
+
+export default function About() {
+  const [about, setAbout] = useState(DEFAULT_ABOUT);
+
+  useEffect(() => {
+    api
+      .get('/pages/about')
+      .then((res) => {
+        if (res.data?.about) {
+          setAbout({ ...DEFAULT_ABOUT, ...res.data.about });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (about.general?.seo_title) {
+      document.title = about.general.seo_title;
+    }
+  }, [about.general?.seo_title]);
+
+  const blocks = [
+    { key: 'who_we_are', order: Number(about.who_we_are?.order) || 1, el: <WhoWeAre key="who" data={about.who_we_are} /> },
+    { key: 'what_we_do', order: Number(about.what_we_do?.order) || 2, el: <WhatWeDo key="what" data={about.what_we_do} /> }
+  ].sort((a, b) => a.order - b.order);
+
+  return (
+    <div
+      className="w-full flex-1"
+      style={{ backgroundColor: about.general?.background_color || '#000000' }}
+    >
+      <AboutHero hero={about.about_hero} />
+
+      <section
+        className="mx-auto px-6 sm:px-10"
+        style={{
+          maxWidth: about.general?.content_width || '1200px',
+          paddingTop: `${about.general?.section_spacing ?? 64}px`,
+          paddingBottom: `${about.general?.section_spacing ?? 64}px`
+        }}
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+          {blocks.map((b) => b.el)}
+        </div>
+      </section>
+    </div>
+  );
+}

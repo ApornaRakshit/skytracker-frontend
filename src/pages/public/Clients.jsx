@@ -1,100 +1,69 @@
+import { Link } from 'react-router-dom';
+import { useSite } from '../../context/SiteContext';
+import { getMediaUrl } from '../../utils/mediaUrl';
+import '../../styles/clients.css';
 
-import { Link } from 'react-router-dom'
+export default function Clients() {
+  const { clients, loading } = useSite();
 
-// Temporary demonstration logos.
-// Replace logo with the actual PNG, WebP or SVG file
-// for each client when those assets are available.
-
-const clients = Array.from({ length: 21 }, (_, index) => ({
-  id: index + 1,
-  name: `Client ${String(index + 1).padStart(2, '0')}`,
-  logo: null,
-  logoText: `CLIENT ${String(index + 1).padStart(2, '0')}`,
-  style: `wordmark-style-${(index % 5) + 1}`,
-}))
-
-function Clients() {
   return (
-    <main className="clients-page">
-
-      {/* Top gradient line */}
+    <div className="clients-page" style={{ backgroundColor: '#3a3a3c' }}>
       <div className="clients-top-gradient" />
 
       <div className="clients-shell">
-
-        {/* Decorative background typography */}
-        <div className="clients-watermark" aria-hidden="true">
-          SKY
+        <div
+          className="clients-watermark"
+          style={{ left: '50%', transform: 'translateX(-50%)', textAlign: 'center' }}
+        >
+          CLIENTS
         </div>
 
-        {/* Heading and breadcrumb */}
-        <header className="clients-intro">
-
-          <nav className="clients-breadcrumb" aria-label="Breadcrumb">
-
-            <Link to="/">SKY TRACKER</Link>
-
+        <div className="clients-intro">
+          <div className="clients-breadcrumb">
+            <Link to="/">HOME</Link>
             <span>/</span>
-
-            <span>PORTFOLIO</span>
-
-            <span>/</span>
-
             <span>CLIENTS</span>
-
-          </nav>
-
-          <div className="clients-heading">
-            <span>OUR CLIENTS</span>
           </div>
 
-        </header>
-
-        {/* Client logo gallery */}
-        <section
-          className="clients-grid"
-          aria-label="Our client logos"
-        >
-
-          {clients.map((client) => (
-
-            <div className="client-logo-cell" key={client.id}>
-
-              {client.logo ? (
-
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  className="client-logo-image"
-                  loading="lazy"
-                />
-
-              ) : (
-
-                <span
-                  className={`client-wordmark ${client.style}`}
-                >
-                  {client.logoText}
-                </span>
-
-              )}
-
-            </div>
-
-          ))}
-
-        </section>
-
-        {/* Bottom caption */}
-        <div className="clients-caption">
-          <span>SKY TRACKER LIMITED</span>
-          <span>OUR PARTNERS & CLIENTS</span>
+          <div className="clients-heading">
+            <span>OUR</span>
+            <span style={{ color: '#ED1725' }}>CLIENTS</span>
+          </div>
         </div>
 
+        {loading ? (
+          <div style={{ color: '#aaa', fontSize: '14px', padding: '40px 0' }}>
+            Loading clients...
+          </div>
+        ) : clients.length === 0 ? (
+          <div style={{ color: '#aaa', fontSize: '14px', padding: '40px 0' }}>
+            No clients published yet. Add clients from the Admin Panel.
+          </div>
+        ) : (
+          <div className="clients-grid">
+            {clients.map((client, idx) => (
+              <div key={client.id} className="client-logo-cell" title={client.name}>
+                {client.logo_path ? (
+                  <img
+                    src={getMediaUrl(client.logo_path)}
+                    alt={client.name}
+                    className="client-logo-image"
+                  />
+                ) : (
+                  <span className={`client-wordmark wordmark-style-${(idx % 5) + 1}`}>
+                    {client.name}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="clients-caption">
+          <span>SKY TRACKER BD — CLIENT PORTFOLIO</span>
+          <span>TRUSTED PARTNERS</span>
+        </div>
       </div>
-
-    </main>
-  )
+    </div>
+  );
 }
-
-export default Clients

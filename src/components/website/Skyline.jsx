@@ -1,15 +1,38 @@
-function Skyline() {
-    return (
-      <div className="skyline">
-  
+import { useSite } from '../../context/SiteContext';
+import { getMediaUrl } from '../../utils/mediaUrl';
+
+function Skyline({ overrideSkyline }) {
+  const { homepage } = useSite();
+  const skyline = overrideSkyline || homepage?.skyline || {};
+
+  if (skyline.visible === false) {
+    return null;
+  }
+
+  const height = Number(skyline.height) || 160;
+  const color = skyline.color || '#ED1725';
+  const position = skyline.position || 'bottom';
+
+  return (
+    <div className={`skyline skyline--${position}`} style={{ height: `${height}px` }}>
+      {skyline.image_url ? (
+        <img
+          src={getMediaUrl(skyline.image_url)}
+          alt="Sky Tracker City Skyline"
+          className="skyline-image"
+          style={{ height: `${height}px` }}
+        />
+      ) : (
         <svg
           viewBox="0 0 1440 180"
           preserveAspectRatio="none"
           xmlns="http://www.w3.org/2000/svg"
+          className="skyline-svg"
+          style={{ height: `${height}px` }}
+          aria-hidden="true"
         >
-  
           <path
-            fill="#ed1725"
+            fill={color}
             d="
               M0 135
               L40 135 L40 125
@@ -60,11 +83,10 @@ function Skyline() {
               Z
             "
           />
-  
         </svg>
-  
-      </div>
-    )
-  }
-  
-  export default Skyline
+      )}
+    </div>
+  );
+}
+
+export default Skyline;

@@ -1,0 +1,82 @@
+/* Responsive Breakpoints for Sky Tracker BD */
+
+/* Tablet (<= 992px) */
+@media (max-width: 992px) {
+  .site-header {
+    padding: 16px 24px;
+  }
+
+  .homepage {
+    padding: 36px 20px;
+    min-height: 260px;
+  }
+
+  .homepage-heading {
+    font-size: 30px;
+  }
+}
+
+/* Mobile (<= 640px) */
+@media (max-width: 640px) {
+  .site-header {
+    padding: 14px 16px;
+  }
+
+  .site-header-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .site-header--logo-right .site-header-inner {
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .homepage {
+    padding: 28px 16px;
+    min-height: 220px;
+  }
+
+  .homepage-heading {
+    font-size: 24px;
+  }
+
+  .homepage-subheading {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .site-navigation {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+    gap: 6px;
+  }
+
+  .site-navigation.is-open {
+    display: flex;
+  }
+
+  .nav-separator {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+
+  .footer-bar {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,293 @@
+/* Sky Tracker BD - Homepage & Public Layout Styles */
+
+.public-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #000000;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.public-layout main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section 1: Header / Branding */
+.site-header {
+  width: 100%;
+  background-color: #000000;
+  padding: 20px 32px;
+}
+
+.site-header-inner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px;
+}
+
+.site-header--logo-center .site-header-inner {
+  flex-direction: column;
+  text-align: center;
+}
+
+.site-header--logo-right .site-header-inner {
+  flex-direction: row-reverse;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.brand-fallback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-symbol {
+  width: 44px;
+  height: 44px;
+  background-color: #ed1725;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 1px;
+}
+
+.brand-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.brand-tagline {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: #aaaaaa;
+  margin-top: 2px;
+}
+
+/* Section 3: Social Media */
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.social-icon-link {
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #333333;
+  background-color: #171717;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-icon-link:hover {
+  background-color: #ed1725;
+  border-color: #ed1725;
+  color: #ffffff;
+}
+
+/* Section 2: Main Hero / Brand Content */
+.homepage {
+  flex: 1;
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background-color: #000000;
+}
+
+.homepage-hero {
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.homepage-hero--left {
+  text-align: left;
+}
+
+.homepage-hero--center {
+  text-align: center;
+}
+
+.homepage-hero--right {
+  text-align: right;
+}
+
+.homepage-heading {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+}
+
+.homepage-subheading {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin: 0 0 14px 0;
+  opacity: 0.9;
+}
+
+.homepage-description {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 620px;
+  opacity: 0.85;
+}
+
+/* Section 4: Skyline */
+.skyline {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  background-color: transparent;
+}
+
+.skyline--top {
+  order: -1;
+}
+
+.skyline-svg {
+  width: 100%;
+  display: block;
+}
+
+.skyline-image {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+/* Section 5 & 6: Footer & Navigation */
+.site-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-bar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background-color: #ed1725;
+  color: #ffffff;
+  padding: 18px 24px 22px;
+  text-align: center;
+}
+
+.footer-bar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-navigation-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-mobile-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.site-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 10px;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.nav-link.is-active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nav-separator {
+  opacity: 0.65;
+  font-size: 13px;
+  user-select: none;
+}
+
+.footer-description {
+  font-size: 13px;
+  margin: 2px 0 0;
+  opacity: 0.9;
+  max-width: 640px;
+}
+
+.footer-copyright {
+  font-size: 12px;
+  margin: 2px 0 0;
+  opacity: 0.95;
+}

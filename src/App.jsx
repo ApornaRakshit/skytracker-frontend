@@ -1,8 +1,12 @@
-import AppRoutes from './routes/AppRoutes'
+import AppRoutes from './routes/AppRoutes';
+import { SiteProvider } from './context/SiteContext';
 
 function App() {
-  return <AppRoutes />
+  return (
+    <SiteProvider>
+      <AppRoutes />
+    </SiteProvider>
+  );
 }
 
-
-export default App
+export default App;
