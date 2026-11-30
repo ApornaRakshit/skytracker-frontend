@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, Trash2, Eye, EyeOff, ArrowUp, ArrowDown, Upload } from 'lucide-react';
+import { Plus, Trash2, Eye, EyeOff, ArrowUp, ArrowDown, Upload, Save } from 'lucide-react';
 import api from '../../services/api';
 import { getMediaUrl } from '../../utils/mediaUrl';
 
@@ -9,6 +9,16 @@ export default function Clients() {
   const [category, setCategory] = useState('');
   const [logoFile, setLogoFile] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [labels, setLabels] = useState({
+    watermark: 'CLIENTS',
+    breadcrumb_label: 'CLIENTS',
+    heading_prefix: 'OUR',
+    heading_highlight: 'CLIENTS',
+    portfolio_label: 'CLIENT PORTFOLIO',
+    trusted_label: 'TRUSTED PARTNERS'
+  });
+  const [savingLabels, setSavingLabels] = useState(false);
+  const [labelsSaved, setLabelsSaved] = useState(false);
 
   const loadClients = async () => {
     const res = await api.get('/admin/clients');
@@ -17,7 +27,31 @@ export default function Clients() {
 
   useEffect(() => {
     loadClients().catch(() => {});
+    api
+      .get('/admin/settings')
+      .then((res) => {
+        if (res.data.settings?.clients) {
+          setLabels((prev) => ({ ...prev, ...res.data.settings.clients }));
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  const handleSaveLabels = async (e) => {
+    e.preventDefault();
+    setSavingLabels(true);
+    setLabelsSaved(false);
+    try {
+      await api.put('/admin/settings', {
+        group: 'clients',
+        settings: { clients: labels }
+      });
+      setLabelsSaved(true);
+      setTimeout(() => setLabelsSaved(false), 3000);
+    } finally {
+      setSavingLabels(false);
+    }
+  };
 
   const handleAdd = async (e) => {
     e.preventDefault();
@@ -71,6 +105,84 @@ export default function Clients() {
         <h2 className="text-2xl font-bold text-[#202124]">Clients Manager</h2>
         <p className="text-sm text-[#667085] mt-1">Add client logos, reorder them, or toggle visibility on the public Clients page.</p>
       </div>
+
+      {/* Page Labels Form */}
+      <form onSubmit={handleSaveLabels} className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-5 shadow-xs space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <h3 className="text-sm font-semibold text-[#202124]">Clients Page Labels</h3>
+          {labelsSaved && <span className="text-xs font-medium text-[#16A34A]">Labels saved!</span>}
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label className="block text-xs font-medium text-[#667085] mb-1">Heading Prefix</label>
+            <input
+              type="text"
+              value={labels.heading_prefix}
+              onChange={(e) => setLabels({ ...labels, heading_prefix: e.target.value })}
+              placeholder="OUR"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-[#667085] mb-1">Heading Highlight</label>
+            <input
+              type="text"
+              value={labels.heading_highlight}
+              onChange={(e) => setLabels({ ...labels, heading_highlight: e.target.value })}
+              placeholder="CLIENTS"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-[#667085] mb-1">Breadcrumb Label</label>
+            <input
+              type="text"
+              value={labels.breadcrumb_label}
+              onChange={(e) => setLabels({ ...labels, breadcrumb_label: e.target.value })}
+              placeholder="CLIENTS"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-[#667085] mb-1">Watermark Text</label>
+            <input
+              type="text"
+              value={labels.watermark}
+              onChange={(e) => setLabels({ ...labels, watermark: e.target.value })}
+              placeholder="CLIENTS"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-[#667085] mb-1">Portfolio Caption</label>
+            <input
+              type="text"
+              value={labels.portfolio_label}
+              onChange={(e) => setLabels({ ...labels, portfolio_label: e.target.value })}
+              placeholder="CLIENT PORTFOLIO"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-[#667085] mb-1">Right Caption</label>
+            <input
+              type="text"
+              value={labels.trusted_label}
+              onChange={(e) => setLabels({ ...labels, trusted_label: e.target.value })}
+              placeholder="TRUSTED PARTNERS"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+            />
+          </div>
+        </div>
+        <button
+          type="submit"
+          disabled={savingLabels}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#22C55E] hover:bg-[#16A34A] text-white transition disabled:opacity-60"
+        >
+          <Save className="w-3.5 h-3.5" />
+          {savingLabels ? 'Saving...' : 'Save Labels'}
+        </button>
+      </form>
 
       <form onSubmit={handleAdd} className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-6 shadow-xs grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
         <div>

@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 
 export default function AdminProfile() {
   const { admin } = useAuth();
+  const [email, setEmail] = useState(admin?.email || '');
   const [name, setName] = useState(admin?.name || '');
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -16,7 +17,7 @@ export default function AdminProfile() {
     setSaving(true);
     setStatus({ type: '', message: '' });
     try {
-      const res = await api.put('/admin/system/profile', { name, currentPassword, newPassword });
+      const res = await api.put('/admin/system/profile', { name, email, currentPassword, newPassword });
       setStatus({ type: 'success', message: res.data.message || 'Profile updated' });
       setCurrentPassword('');
       setNewPassword('');
@@ -49,12 +50,13 @@ export default function AdminProfile() {
 
       <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-6 shadow-xs space-y-4">
         <div>
-          <label className="block text-sm font-medium text-[#202124] mb-1.5">Email</label>
+          <label className="block text-sm font-medium text-[#202124] mb-1.5">Email *</label>
           <input
             type="email"
-            disabled
-            value={admin?.email || ''}
-            className="w-full bg-[#F5F6F8] border border-[#E5E7EB] rounded-lg px-3.5 py-2.5 text-sm text-[#667085]"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
           />
         </div>
         <div>

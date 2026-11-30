@@ -80,7 +80,7 @@ button {
 .brand-symbol {
   width: 72px;
   height: 90px;
-  background: #ed1725;
+  background: #22C55E;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   display: flex;
   align-items: center;
@@ -129,7 +129,7 @@ button {
 }
 
 .social-icon:hover {
-  background: #ed1725;
+  background: #22C55E;
   color: #fff;
 }
 
@@ -350,7 +350,7 @@ button {
 }
 
 .section-label {
-  color: #ed1725;
+  color: #22C55E;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -363,7 +363,7 @@ button {
 }
 
 .contact-heading h1 span {
-  color: #ed1725;
+  color: #22C55E;
 }
 
 .contact-heading > p {
@@ -416,7 +416,7 @@ button {
   min-width: 45px;
   height: 45px;
   background: rgba(237, 23, 37, 0.12);
-  color: #ed1725;
+  color: #22C55E;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -487,7 +487,7 @@ button {
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #ed1725;
+  border-color: #22C55E;
 }
 
 .form-group input::placeholder,
@@ -504,7 +504,7 @@ button {
   gap: 10px;
   width: 100%;
   padding: 15px;
-  background: #ed1725;
+  background: #22C55E;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -520,7 +520,7 @@ button {
 .contact-notice {
   background: #292929;
   color: #fff;
-  border-left: 3px solid #ed1725;
+  border-left: 3px solid #22C55E;
   padding: 13px;
   margin-top: 18px;
   font-size: 13px;
@@ -583,7 +583,7 @@ button {
 .about-hero h1 span,
 .about-intro-content h2 span,
 .services-heading h2 span {
-  color: #ed1725;
+  color: #22C55E;
 }
 
 .about-hero p {
@@ -619,13 +619,13 @@ button {
 .about-highlight {
   background: #171717;
   border: 1px solid #303030;
-  border-left: 4px solid #ed1725;
+  border-left: 4px solid #22C55E;
   border-radius: 10px;
   padding: 35px;
 }
 
 .about-highlight svg {
-  color: #ed1725;
+  color: #22C55E;
   margin-bottom: 22px;
 }
 
@@ -658,7 +658,7 @@ button {
 }
 
 .value-card:hover {
-  border-color: #ed1725;
+  border-color: #22C55E;
   transform: translateY(-4px);
 }
 
@@ -666,7 +666,7 @@ button {
   width: 52px;
   height: 52px;
   background: rgba(237, 23, 37, 0.12);
-  color: #ed1725;
+  color: #22C55E;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -711,12 +711,12 @@ button {
 }
 
 .service-card:hover {
-  border-color: #ed1725;
+  border-color: #22C55E;
   transform: translateY(-4px);
 }
 
 .service-icon {
-  color: #ed1725;
+  color: #22C55E;
   margin-bottom: 20px;
 }
 
@@ -804,7 +804,7 @@ button {
 .clients-top-gradient {
   width: 100%;
   height: 6px;
-  background: #ed1725;
+  background: #22C55E;
 }
 
 /* Main Container */
@@ -871,11 +871,11 @@ button {
 }
 
 .clients-breadcrumb a:hover {
-  color: #ed1725;
+  color: #22C55E;
 }
 
 .clients-breadcrumb span {
-  color: #ed1725;
+  color: #22C55E;
 }
 
 /* Big Heading */
@@ -932,7 +932,7 @@ button {
 
 .client-logo-cell:hover {
   background: #1b080a;
-  border-color: #ed1725;
+  border-color: #22C55E;
 }
 
 /* Actual Client Logo Images */
@@ -1009,7 +1009,7 @@ button {
 /* Right Caption Red */
 
 .clients-caption span:last-child {
-  color: #ed1725;
+  color: #22C55E;
 }
 
 /* =================================
@@ -1174,4 +1174,12 @@ button {
     flex-direction: column !important;
     gap: 8px !important;
   }
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0px 1000px #071122 inset !important;
+  transition: background-color 5000s ease-in-out 0s;
 }

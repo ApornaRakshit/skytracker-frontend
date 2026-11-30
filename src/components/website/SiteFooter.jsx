@@ -18,24 +18,21 @@ function SiteFooter({ overrideFooter, overrideSkyline }) {
   const skylineHeight = Number(skyline.height) || 110;
 
   return (
-    <footer className="site-footer" style={{ width: '100%', position: 'relative', zIndex: 20, overflow: 'visible' }}>
-      {/* Transparent Footer Skyline */}
+    <footer className="site-footer" style={{ width: '100%', position: 'relative', zIndex: 5, overflow: 'visible' }}>
+      {/* Footer Skyline */}
       {skyline.visible !== false && (
         <div
           style={{
-            position: 'absolute',
-            bottom: 'calc(100% - 16px)',
-            left: 0,
             width: '100%',
-            backgroundColor: 'transparent',
+            backgroundColor: skyline.background_color || '#000000',
             display: 'flex',
             justifyContent: skyline.alignment || 'center',
             alignItems: 'flex-end',
             lineHeight: 0,
-            zIndex: 30,
-            pointerEvents: 'none',
             padding: 0,
-            margin: 0
+            margin: 0,
+            position: 'relative',
+            zIndex: 5
           }}
         >
           <img
@@ -43,44 +40,29 @@ function SiteFooter({ overrideFooter, overrideSkyline }) {
             alt="City Skyline"
             style={{
               width: '100%',
-              height: `${skylineHeight + 30}px`,
-              objectFit: 'fill',
-              objectPosition: 'bottom center',
+              height: 'auto',
+              minHeight: '70px',
+              objectFit: 'cover',
+              objectPosition: 'bottom',
               display: 'block'
             }}
           />
         </div>
       )}
 
-      {/* Full-Width Red Navigation Bar */}
+      {/* Black Copyright Strip */}
       {footer.visible !== false && (
-        <>
-          {footer.show_navigation !== false && (
-            <div
-              style={{
-                backgroundColor: navBgColor,
-                color: textColor,
-                padding: '12px 20px',
-                textAlign: footer.alignment || 'center'
-              }}
-            >
-              <Navigation location="footer" textColor={textColor} showSeparators={true} />
-            </div>
-          )}
-
-          {/* Black Copyright Strip */}
-          <div
-            style={{
-              backgroundColor: copyrightBgColor,
-              color: textColor,
-              padding: '10px 20px',
-              textAlign: footer.alignment || 'center',
-              fontSize: '13px'
-            }}
-          >
-            {footer.copyright_text || 'Sky Tracker Limited © All Rights Reserved'}
-          </div>
-        </>
+        <div
+          style={{
+            backgroundColor: copyrightBgColor,
+            color: textColor,
+            padding: '10px 20px',
+            textAlign: footer.alignment || 'center',
+            fontSize: '13px'
+          }}
+        >
+          {footer.copyright_text || 'Sky Tracker Limited © website 2012'}
+        </div>
       )}
     </footer>
   );

@@ -4,7 +4,9 @@ import { getMediaUrl } from '../../utils/mediaUrl';
 import '../../styles/clients.css';
 
 export default function Clients() {
-  const { clients, loading } = useSite();
+  const { clients, settings, loading } = useSite();
+  const general = settings?.general || {};
+  const clientsSettings = settings?.clients || {};
 
   return (
     <div className="clients-page" style={{ backgroundColor: '#3a3a3c' }}>
@@ -15,19 +17,21 @@ export default function Clients() {
           className="clients-watermark"
           style={{ left: '50%', transform: 'translateX(-50%)', textAlign: 'center' }}
         >
-          CLIENTS
+          {clientsSettings.watermark || 'CLIENTS'}
         </div>
 
         <div className="clients-intro">
           <div className="clients-breadcrumb">
             <Link to="/">HOME</Link>
             <span>/</span>
-            <span>CLIENTS</span>
+            <span>{clientsSettings.breadcrumb_label || 'CLIENTS'}</span>
           </div>
 
           <div className="clients-heading">
-            <span>OUR</span>
-            <span style={{ color: '#ED1725' }}>CLIENTS</span>
+            <span>{clientsSettings.heading_prefix || 'OUR'}</span>
+            <span style={{ color: '#22C55E' }}>
+              {clientsSettings.heading_highlight || 'CLIENTS'}
+            </span>
           </div>
         </div>
 
@@ -60,8 +64,11 @@ export default function Clients() {
         )}
 
         <div className="clients-caption">
-          <span>SKY TRACKER BD — CLIENT PORTFOLIO</span>
-          <span>TRUSTED PARTNERS</span>
+          <span>
+            {(general.company_name || 'SKY TRACKER BD').toUpperCase()} —{' '}
+            {clientsSettings.portfolio_label || 'CLIENT PORTFOLIO'}
+          </span>
+          <span>{clientsSettings.trusted_label || 'TRUSTED PARTNERS'}</span>
         </div>
       </div>
     </div>

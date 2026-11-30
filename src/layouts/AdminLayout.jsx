@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useSite } from '../context/SiteContext';
 import { getMediaUrl } from '../utils/mediaUrl';
+import skytrackerLogo from '../assets/images/skytracker-logo.png';
 import {
   LayoutDashboard,
   Home,
@@ -51,15 +52,10 @@ const menuGroups = [
     items: [{ name: 'Contact Messages', icon: Mail, path: '/admin/messages' }]
   },
   {
-    title: 'MEDIA MANAGEMENT',
-    items: [{ name: 'Media Library', icon: Image, path: '/admin/media' }]
-  },
-  {
     title: 'WEBSITE SETTINGS',
     items: [
       { name: 'Branding & Appearance', icon: Palette, path: '/admin/settings?tab=branding' },
       { name: 'Contact Information', icon: Phone, path: '/admin/settings?tab=contact' },
-      { name: 'Social Media Settings', icon: Share2, path: '/admin/settings?tab=social' },
       { name: 'Webmail Settings', icon: Globe, path: '/admin/settings?tab=webmail' },
       { name: 'SEO Settings', icon: Search, path: '/admin/settings?tab=seo' }
     ]
@@ -86,7 +82,6 @@ const pageTitles = {
   '/admin/clients': 'Clients Manager',
   '/admin/navigation': 'Navigation Manager',
   '/admin/messages': 'Contact Messages',
-  '/admin/media': 'Media Library',
   '/admin/settings': 'Website Settings',
   '/admin/users': 'Admin Users & Roles',
   '/admin/logs': 'Activity Logs',
@@ -143,19 +138,13 @@ export default function AdminLayout() {
       >
         {/* Brand */}
         <div className="h-16 px-4 border-b border-[#E5E7EB] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3 overflow-hidden">
-            {useSite()?.homepage?.header?.logo_url ? (
-              <img
-                src={getMediaUrl(useSite().homepage.header.logo_url)}
-                alt="Logo"
-                className="h-9 w-auto max-w-[140px] object-contain"
-              />
-            ) : (
-              <div className="w-9 h-9 rounded-lg bg-[#ED1725] text-white font-bold flex items-center justify-center shrink-0 text-sm">
-                ST
-              </div>
-            )}
-          </div>
+          <Link to="/" title="Go to Home Page" className="flex items-center gap-3 overflow-hidden">
+            <img
+              src={skytrackerLogo}
+              alt="Sky Tracker"
+              className="h-11 w-auto max-w-[190px] object-contain"
+            />
+          </Link>
           <button
             onClick={() => setCollapsed(!collapsed)}
             className="hidden lg:flex p-1.5 rounded-lg text-[#667085] hover:bg-[#F5F6F8] hover:text-[#202124]"

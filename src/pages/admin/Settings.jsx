@@ -22,12 +22,25 @@ const DEFAULT_SOCIAL = {
   twitter: ''
 };
 
+const DEFAULT_MAIL = {
+  smtp_enabled: 0,
+  smtp_host: '',
+  smtp_port: '465',
+  smtp_encryption: 'ssl',
+  smtp_user: '',
+  smtp_pass: '',
+  from_name: 'Sky Tracker BD',
+  from_email: '',
+  receiver_email: ''
+};
+
 export default function Settings() {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = searchParams.get('tab') || 'contact';
 
   const [general, setGeneral] = useState(DEFAULT_GENERAL);
   const [social, setSocial] = useState(DEFAULT_SOCIAL);
+  const [mail, setMail] = useState(DEFAULT_MAIL);
   const [savedMsg, setSavedMsg] = useState('');
 
   useEffect(() => {
@@ -36,6 +49,7 @@ export default function Settings() {
       .then((res) => {
         if (res.data.settings?.general) setGeneral({ ...DEFAULT_GENERAL, ...res.data.settings.general });
         if (res.data.settings?.social) setSocial({ ...DEFAULT_SOCIAL, ...res.data.settings.social });
+        if (res.data.settings?.mail) setMail({ ...DEFAULT_MAIL, ...res.data.settings.mail });
       })
       .catch(() => {});
   }, []);
@@ -44,7 +58,7 @@ export default function Settings() {
     e.preventDefault();
     await api.put('/admin/settings', {
       group: 'general',
-      settings: { general, social }
+      settings: { general, social, mail }
     });
     setSavedMsg('Settings saved!');
     setTimeout(() => setSavedMsg(''), 3000);
@@ -53,8 +67,7 @@ export default function Settings() {
   const tabs = [
     { id: 'branding', label: 'Branding & Appearance' },
     { id: 'contact', label: 'Contact Information' },
-    { id: 'social', label: 'Social Media' },
-    { id: 'webmail', label: 'Webmail' },
+    { id: 'webmail', label: 'Webmail & SMTP' },
     { id: 'seo', label: 'SEO Settings' }
   ];
 
@@ -127,15 +140,142 @@ export default function Settings() {
         )}
 
         {activeTab === 'webmail' && (
-          <div>
-            <label className="block text-sm font-medium text-[#202124] mb-1.5">External Webmail URL</label>
-            <input
-              type="url"
-              value={general.webmail_url || ''}
-              onChange={(e) => setGeneral({ ...general, webmail_url: e.target.value })}
-              placeholder="https://webmail.skytrackerbd.biz"
-              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
-            />
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-[#E5E7EB]">
+              <div>
+                <h3 className="text-base font-semibold text-[#202124]">SMTP / Mail Server Configuration</h3>
+                <p className="text-xs text-[#667085] mt-0.5">
+                  Configure cPanel or any custom SMTP server to send contact form and password reset emails.
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <span className="text-xs font-medium text-[#202124]">
+                  SMTP Reset Mode: {Number(mail.smtp_enabled) === 1 ? 'ON (1)' : 'OFF (0)'}
+                </span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={Number(mail.smtp_enabled) === 1}
+                  onClick={() =>
+                    setMail({ ...mail, smtp_enabled: Number(mail.smtp_enabled) === 1 ? 0 : 1 })
+                  }
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${
+                    Number(mail.smtp_enabled) === 1 ? 'bg-[#22C55E]' : 'bg-gray-300'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
+                      Number(mail.smtp_enabled) === 1 ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
+                </button>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-[#202124] mb-1.5">SMTP Host</label>
+                <input
+                  type="text"
+                  value={mail.smtp_host || ''}
+                  onChange={(e) => setMail({ ...mail, smtp_host: e.target.value })}
+                  placeholder="mail.yourdomain.com"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-sm font-medium text-[#202124] mb-1.5">SMTP Port</label>
+                  <input
+                    type="text"
+                    value={mail.smtp_port || ''}
+                    onChange={(e) => setMail({ ...mail, smtp_port: e.target.value })}
+                    placeholder="465"
+                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-[#202124] mb-1.5">Encryption</label>
+                  <select
+                    value={mail.smtp_encryption || 'ssl'}
+                    onChange={(e) => setMail({ ...mail, smtp_encryption: e.target.value })}
+                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  >
+                    <option value="ssl">SSL/TLS (465)</option>
+                    <option value="tls">STARTTLS (587)</option>
+                    <option value="none">None (25)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-[#202124] mb-1.5">SMTP Username / Email</label>
+                <input
+                  type="text"
+                  value={mail.smtp_user || ''}
+                  onChange={(e) => setMail({ ...mail, smtp_user: e.target.value })}
+                  placeholder="noreply@yourdomain.com"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-[#202124] mb-1.5">SMTP Password</label>
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  value={mail.smtp_pass || ''}
+                  onChange={(e) => setMail({ ...mail, smtp_pass: e.target.value })}
+                  placeholder="••••••••"
+                  className="w-full !bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm !text-[#202124] caret-[#202124] outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-[#202124] mb-1.5">From Name</label>
+                <input
+                  type="text"
+                  value={mail.from_name || ''}
+                  onChange={(e) => setMail({ ...mail, from_name: e.target.value })}
+                  placeholder="Sky Tracker BD"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-[#202124] mb-1.5">From Email</label>
+                <input
+                  type="email"
+                  value={mail.from_email || ''}
+                  onChange={(e) => setMail({ ...mail, from_email: e.target.value })}
+                  placeholder="noreply@yourdomain.com"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-sm font-medium text-[#202124] mb-1.5">Receiver Email (Contact Form Destination)</label>
+                <input
+                  type="email"
+                  value={mail.receiver_email || ''}
+                  onChange={(e) => setMail({ ...mail, receiver_email: e.target.value })}
+                  placeholder="admin@yourdomain.com"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[#E5E7EB]">
+              <label className="block text-sm font-medium text-[#202124] mb-1.5">External Webmail URL</label>
+              <input
+                type="url"
+                value={general.webmail_url || ''}
+                onChange={(e) => setGeneral({ ...general, webmail_url: e.target.value })}
+                placeholder="https://webmail.skytrackerbd.biz"
+                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+              />
+            </div>
           </div>
         )}
 

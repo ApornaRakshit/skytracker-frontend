@@ -57,7 +57,7 @@
 .brand-symbol {
   width: 44px;
   height: 44px;
-  background-color: #ed1725;
+  background-color: #22C55E;
   color: #ffffff;
   font-weight: 700;
   font-size: 18px;
@@ -107,8 +107,8 @@
 }
 
 .social-icon-link:hover {
-  background-color: #ed1725;
-  border-color: #ed1725;
+  background-color: #22C55E;
+  border-color: #22C55E;
   color: #ffffff;
 }
 
@@ -207,7 +207,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  background-color: #ed1725;
+  background-color: #22C55E;
   color: #ffffff;
   padding: 18px 24px 22px;
   text-align: center;

@@ -1,5 +1,5 @@
+import { Search, ArrowRight } from 'lucide-react';
 import Navigation from './Navigation';
-import SocialLinks from '../common/SocialLinks';
 import { useSite } from '../../context/SiteContext';
 import { getMediaUrl } from '../../utils/mediaUrl';
 
@@ -26,8 +26,9 @@ function SiteHeader({ overrideHeader, overrideSocial }) {
         display: 'flex',
         alignItems: 'center',
         width: '100%',
-        position: 'relative',
-        zIndex: 30
+        position: 'sticky',
+        top: 0,
+        zIndex: 40
       }}
     >
       <div
@@ -99,17 +100,31 @@ function SiteHeader({ overrideHeader, overrideSocial }) {
           }}
         >
           <Navigation location="header" textColor="#FFFFFF" showSeparators={false} />
-          <span
+          {/* <span
             aria-hidden="true"
             style={{
               width: '1px',
               height: '20px',
               backgroundColor: '#FFFFFF'
             }}
-          />
-          <div className="site-header-social">
-            <SocialLinks overrideSocial={overrideSocial} />
-          </div>
+          /> */}
+          {/* <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Search"
+              className="w-9 h-9 rounded-full border border-white/20 bg-white/5 text-white flex items-center justify-center hover:bg-white/10 transition cursor-pointer"
+            >
+              <Search size={16} />
+            </button>
+            <a
+              href={homepage?.hero?.cta_primary_url || '/contact'}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-black transition hover:opacity-90"
+              style={{ backgroundColor: homepage?.hero?.accent_color || '#22C55E', textDecoration: 'none' }}
+            >
+              Get Started
+              <ArrowRight size={14} />
+            </a>
+          </div> */}
         </div>
       </div>
     </header>

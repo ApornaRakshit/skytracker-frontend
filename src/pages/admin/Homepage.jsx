@@ -495,6 +495,16 @@ export default function Homepage() {
               </div>
               <div className="space-y-4">
                 <div>
+                  <label className="block text-sm font-medium mb-1">Badge Text</label>
+                  <input
+                    type="text"
+                    value={form.hero.badge_text || ''}
+                    onChange={(e) => updateSection('hero', 'badge_text', e.target.value)}
+                    placeholder="e.g. Authorized Reseller"
+                    className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
+                  />
+                </div>
+                <div>
                   <label className="block text-sm font-medium mb-1">Main Heading</label>
                   <input
                     type="text"
@@ -513,13 +523,82 @@ export default function Homepage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1">Description</label>
+                  <label className="block text-sm font-medium mb-1">Tagline / Description</label>
                   <textarea
-                    rows={3}
-                    value={form.hero.description || ''}
-                    onChange={(e) => updateSection('hero', 'description', e.target.value)}
+                    rows={2}
+                    value={form.hero.tagline || ''}
+                    onChange={(e) => updateSection('hero', 'tagline', e.target.value)}
                     className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
                   />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Primary CTA Text</label>
+                    <input
+                      type="text"
+                      value={form.hero.cta_primary_text || ''}
+                      onChange={(e) => updateSection('hero', 'cta_primary_text', e.target.value)}
+                      className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Primary CTA URL</label>
+                    <input
+                      type="text"
+                      value={form.hero.cta_primary_url || ''}
+                      onChange={(e) => updateSection('hero', 'cta_primary_url', e.target.value)}
+                      className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Secondary CTA Text</label>
+                    <input
+                      type="text"
+                      value={form.hero.cta_secondary_text || ''}
+                      onChange={(e) => updateSection('hero', 'cta_secondary_text', e.target.value)}
+                      className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Secondary CTA URL</label>
+                    <input
+                      type="text"
+                      value={form.hero.cta_secondary_url || ''}
+                      onChange={(e) => updateSection('hero', 'cta_secondary_url', e.target.value)}
+                      className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-1">Right Side Hero Image</label>
+                  <div className="flex items-center gap-3">
+                    <label className="inline-flex items-center gap-2 px-3 py-2 border border-[#E5E7EB] rounded-lg text-sm cursor-pointer hover:bg-gray-50">
+                      <Upload className="w-4 h-4" />
+                      <span>Upload Right Image</span>
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp"
+                        className="hidden"
+                        onChange={(e) => handleUpload(e, 'hero', 'right_image')}
+                      />
+                    </label>
+                    {form.hero.right_image && (
+                      <button
+                        type="button"
+                        onClick={() => updateSection('hero', 'right_image', '')}
+                        className="text-xs text-red-600 hover:underline"
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+                  {form.hero.right_image && (
+                    <img
+                      src={getMediaUrl(form.hero.right_image)}
+                      alt="Right Hero Preview"
+                      className="mt-2 h-28 w-auto object-contain rounded border border-[#E5E7EB] bg-black p-1"
+                    />
+                  )}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>

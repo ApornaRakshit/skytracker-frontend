@@ -19,7 +19,7 @@
   background: linear-gradient(
     90deg,
     #080808 0%,
-    #ed1725 50%,
+    #22C55E 50%,
     #080808 100%
   );
 }
@@ -86,7 +86,7 @@
 }
 
 .clients-breadcrumb a:hover {
-  color: #ed1725;
+  color: #22C55E;
 }
 
 .clients-breadcrumb span {
@@ -147,8 +147,8 @@
 
 .client-logo-cell:hover {
   background: #202020;
-  border-right-color: #ed1725;
-  border-bottom-color: #ed1725;
+  border-right-color: #22C55E;
+  border-bottom-color: #22C55E;
 }
 
 /* Actual Client Logo Images */

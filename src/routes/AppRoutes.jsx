@@ -33,12 +33,10 @@ function AppRoutes() {
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/clients" element={<Clients />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/:slug" element={<DynamicPage />} />
       </Route>
-
-      {/* Standalone Clients Portfolio */}
-      <Route path="/clients" element={<Clients />} />
 
       {/* Admin Login */}
       <Route path="/admin/login" element={<Login />} />
