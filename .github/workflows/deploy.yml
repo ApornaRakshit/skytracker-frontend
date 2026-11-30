@@ -55,10 +55,18 @@ jobs:
           SSH_USER: ${{ secrets.CPANEL_USERNAME }}
           DEPLOY_PATH: ${{ secrets.CPANEL_DEPLOY_PATH }}
         run: |
-          rsync -avz \
-            -e "ssh -i ~/.ssh/cpanel_key -p $SSH_PORT -o StrictHostKeyChecking=yes" \
-            dist/ \
-            "$SSH_USER@$SSH_HOST:$DEPLOY_PATH"
+          ssh -i ~/.ssh/cpanel_key \
+            -p "$SSH_PORT" \
+            -o StrictHostKeyChecking=yes \
+            "$SSH_USER@$SSH_HOST" \
+            "mkdir -p '$DEPLOY_PATH'"
+
+          tar -czf - -C dist . | ssh \
+            -i ~/.ssh/cpanel_key \
+            -p "$SSH_PORT" \
+            -o StrictHostKeyChecking=yes \
+            "$SSH_USER@$SSH_HOST" \
+            "tar -xzf - -C '$DEPLOY_PATH'"
 
       - name: Deployment Complete
         run: echo "Frontend deployment completed successfully!"
