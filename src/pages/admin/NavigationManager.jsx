@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Plus, Trash2, Compass, Edit2, ArrowUp, ArrowDown, X, CornerDownRight, FileText, Save } from 'lucide-react';
 import api from '../../services/api';
 
@@ -12,47 +13,17 @@ const EMPTY_FORM = {
 };
 
 export default function NavigationManager() {
+  const navigate = useNavigate();
   const [items, setItems] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
   const [pageModal, setPageModal] = useState(null);
   const [savingPage, setSavingPage] = useState(false);
 
-  const openSubmenuPageEditor = async (sub) => {
-    const slug = (sub.url || '').replace(/^\/+/, '').trim();
+  const openSubmenuPageEditor = (item) => {
+    const slug = (item.url || '').replace(/^\/+/, '');
     if (!slug) return;
-    try {
-      const res = await api.get('/admin/pages');
-      const existing = (res.data.pages || []).find((p) => p.slug === slug);
-      if (existing) {
-        setPageModal({
-          id: existing.id,
-          slug: existing.slug,
-          title: existing.title || sub.label,
-          subtitle: existing.subtitle || '',
-          content: existing.content || '',
-          status: existing.status || 'published'
-        });
-      } else {
-        setPageModal({
-          id: null,
-          slug,
-          title: sub.label,
-          subtitle: '',
-          content: '',
-          status: 'published'
-        });
-      }
-    } catch {
-      setPageModal({
-        id: null,
-        slug,
-        title: sub.label,
-        subtitle: '',
-        content: '',
-        status: 'published'
-      });
-    }
+    navigate(`/admin/pages?slug=${encodeURIComponent(slug)}&title=${encodeURIComponent(item.label || '')}`);
   };
 
   const handleSaveSubmenuPage = async (e) => {
@@ -276,6 +247,17 @@ export default function NavigationManager() {
                   >
                     <ArrowDown className="w-4 h-4" />
                   </button>
+                  {item.url?.startsWith('/') && item.url !== '/' && (
+                    <button
+                      type="button"
+                      onClick={() => openSubmenuPageEditor(item)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#22C55E]/10 text-[#16A34A] hover:bg-[#22C55E]/20 transition"
+                      title="Edit Page Content"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      Edit Page
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleEdit(item)}
@@ -372,7 +354,7 @@ export default function NavigationManager() {
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveSubmenuPage}
-            className="w-full max-w-2xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl shadow-2xl overflow-hidden"
+            className="w-full max-w-4xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl shadow-2xl overflow-hidden"
           >
             <div className="px-6 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
               <div>
@@ -416,13 +398,12 @@ export default function NavigationManager() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#202124] mb-1">Page Content (HTML or Text)</label>
-                <textarea
-                  rows={8}
+                <label className="block text-xs font-medium text-[#202124] mb-1">Page Content</label>
+                <SummernoteEditor
                   value={pageModal.content}
-                  onChange={(e) => setPageModal({ ...pageModal, content: e.target.value })}
-                  placeholder="Write the content that will appear on this submenu page..."
-                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2 text-sm text-[#202124] outline-none font-mono"
+                  onChange={(html) => setPageModal((prev) => ({ ...prev, content: html }))}
+                  placeholder="Write the content that will appear on this page..."
+                  height={280}
                 />
               </div>
             </div>

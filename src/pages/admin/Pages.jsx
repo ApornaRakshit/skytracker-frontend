@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Plus, Edit2, Trash2, Globe, FileText, X, ExternalLink } from 'lucide-react';
 import api from '../../services/api';
+import SummernoteEditor from '../../components/SummernoteEditor';
 
 export default function Pages() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [pages, setPages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(null);
@@ -20,7 +23,28 @@ export default function Pages() {
     setLoading(true);
     try {
       const res = await api.get('/admin/pages');
-      setPages(res.data.pages || []);
+      const list = res.data.pages || [];
+      setPages(list);
+
+      const targetSlug = searchParams.get('slug');
+      if (targetSlug) {
+        const existing = list.find((p) => p.slug === targetSlug);
+        if (existing) {
+          await openEdit(existing);
+        } else {
+          setEditing('new');
+          setForm({
+            title: searchParams.get('title') || '',
+            slug: targetSlug,
+            excerpt: '',
+            status: 'published',
+            meta_title: '',
+            meta_description: '',
+            body: ''
+          });
+        }
+        setSearchParams({}, { replace: true });
+      }
     } finally {
       setLoading(false);
     }
@@ -167,11 +191,9 @@ export default function Pages() {
           </div>
           <div>
             <label className="block text-sm font-medium text-[#202124] mb-1.5">Page Content</label>
-            <textarea
-              rows={6}
+            <SummernoteEditor
               value={form.body}
-              onChange={(e) => setForm({ ...form, body: e.target.value })}
-              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-[#202124] text-sm outline-none"
+              onChange={(html) => setForm((prev) => ({ ...prev, body: html }))}
               placeholder="Write page content here..."
             />
           </div>

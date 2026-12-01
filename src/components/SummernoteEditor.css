@@ -1,0 +1,33 @@
+.note-modal-content {
+  background-color: #ffffff !important;
+  color: #202124 !important;
+  border-radius: 12px !important;
+}
+
+.note-modal-header {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.note-modal-title {
+  color: #202124 !important;
+}
+
+.note-modal-body,
+.note-modal-body label,
+.note-form-label {
+  color: #202124 !important;
+}
+
+.note-modal-body input[type='text'],
+.note-modal-body input[type='url'],
+.note-modal-body input[type='file'],
+.note-input {
+  background-color: #ffffff !important;
+  color: #202124 !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+}
+
+.note-modal-footer {
+  border-top: 1px solid #e5e7eb !important;
+}

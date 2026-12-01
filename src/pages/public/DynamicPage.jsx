@@ -36,25 +36,16 @@ export default function DynamicPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#3a3a3c] text-white py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-bold">{page.title}</h1>
-          {page.excerpt && <p className="text-gray-400 mt-2 text-base">{page.excerpt}</p>}
-        </div>
-
-        <div className="space-y-6">
-          {page.sections?.map((sec) => (
-            <div key={sec.id} className="bg-[#171717] border border-white/10 rounded-xl p-6 sm:p-8">
-              {sec.section_title && sec.section_title !== page.title && (
-                <h2 className="text-xl font-semibold mb-3">{sec.section_title}</h2>
-              )}
-              <div className="text-gray-300 text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
-                {sec.content?.body || ''}
-              </div>
-            </div>
-          ))}
-        </div>
+    <div className="min-h-screen w-full bg-white text-[#202124] overflow-x-hidden">
+      <div className="w-full">
+        {page.sections?.map((sec) => (
+          <div key={sec.id} className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+            <div
+              className="flow-root w-full break-words text-sm sm:text-base leading-relaxed space-y-3 [&_*]:max-w-full [&_*]:box-border [&_*]:!h-auto [&_*]:!min-h-0 [&_*]:!static [&_div]:!w-full [&_p]:!w-full max-lg:[&_*]:!flex-col max-lg:[&_*]:!grid-cols-1 max-lg:[&_*]:!float-none max-lg:[&_*]:!w-full max-lg:[&_*]:!mx-0 max-lg:[&_img]:!w-auto max-lg:[&_img]:!max-w-full max-lg:[&_svg]:!w-5 max-lg:[&_svg]:!h-5 max-lg:[&_svg]:!shrink-0 max-lg:[&_*]:!text-left max-lg:[&_*:has(svg)]:!flex max-lg:[&_*:has(svg)]:!flex-row max-lg:[&_*:has(svg)]:!items-center max-lg:[&_*:has(svg)]:!gap-2 max-lg:[&_*:has(>svg)]:!w-auto max-lg:[&_a]:!w-auto [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:!leading-tight [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:!leading-tight [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:!leading-snug [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-[#ED1725] [&_a]:underline [&_img]:h-auto [&_iframe]:max-w-full [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:border-collapse [&_th]:border [&_th]:border-[#E5E7EB] [&_th]:p-2 [&_td]:border [&_td]:border-[#E5E7EB] [&_td]:p-2"
+              dangerouslySetInnerHTML={{ __html: sec.content?.body || '' }}
+            />
+          </div>
+        ))}
       </div>
     </div>
   );
