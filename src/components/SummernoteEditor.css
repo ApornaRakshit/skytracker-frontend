@@ -31,3 +31,12 @@
 .note-modal-footer {
   border-top: 1px solid #e5e7eb !important;
 }
+
+.note-editor.note-frame.fullscreen {
+  background-color: #ffffff !important;
+  z-index: 9999 !important;
+}
+
+.note-editor.note-frame.fullscreen .note-editable {
+  background-color: #ffffff !important;
+}

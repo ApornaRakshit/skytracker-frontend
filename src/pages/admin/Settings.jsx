@@ -34,6 +34,27 @@ const DEFAULT_MAIL = {
   receiver_email: ''
 };
 
+const DEFAULT_CONTACT_PAGE = {
+  hero_title: "LET'S TALK",
+  hero_subtitle: "LET'S CREATE SOMETHING GREAT.",
+  hero_description:
+    'Reach out to Sky Tracker BD for inquiries, partnerships, or project discussions. Our team is ready to assist you.',
+  cards: [
+    {
+      title: 'Business Inquiries',
+      desc: 'Questions about our services, pricing, or enterprise solutions.'
+    },
+    {
+      title: 'Partnership Opportunities',
+      desc: 'Collaborate with Sky Tracker BD on regional and global initiatives.'
+    },
+    {
+      title: 'Project Discussions',
+      desc: 'Share your project requirements and get a tailored consultation.'
+    }
+  ]
+};
+
 export default function Settings() {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = searchParams.get('tab') || 'contact';
@@ -41,6 +62,7 @@ export default function Settings() {
   const [general, setGeneral] = useState(DEFAULT_GENERAL);
   const [social, setSocial] = useState(DEFAULT_SOCIAL);
   const [mail, setMail] = useState(DEFAULT_MAIL);
+  const [contactPage, setContactPage] = useState(DEFAULT_CONTACT_PAGE);
   const [savedMsg, setSavedMsg] = useState('');
 
   useEffect(() => {
@@ -50,6 +72,15 @@ export default function Settings() {
         if (res.data.settings?.general) setGeneral({ ...DEFAULT_GENERAL, ...res.data.settings.general });
         if (res.data.settings?.social) setSocial({ ...DEFAULT_SOCIAL, ...res.data.settings.social });
         if (res.data.settings?.mail) setMail({ ...DEFAULT_MAIL, ...res.data.settings.mail });
+        if (res.data.settings?.contact_page) {
+          setContactPage({
+            ...DEFAULT_CONTACT_PAGE,
+            ...res.data.settings.contact_page,
+            cards: res.data.settings.contact_page.cards?.length
+              ? res.data.settings.contact_page.cards
+              : DEFAULT_CONTACT_PAGE.cards
+          });
+        }
       })
       .catch(() => {});
   }, []);
@@ -58,7 +89,7 @@ export default function Settings() {
     e.preventDefault();
     await api.put('/admin/settings', {
       group: 'general',
-      settings: { general, social, mail }
+      settings: { general, social, mail, contact_page: contactPage }
     });
     setSavedMsg('Settings saved!');
     setTimeout(() => setSavedMsg(''), 3000);
@@ -102,7 +133,8 @@ export default function Settings() {
         )}
 
         {activeTab === 'contact' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               ['Company Email', 'email'],
               ['Phone Number', 'phone'],
@@ -119,6 +151,69 @@ export default function Settings() {
                 />
               </div>
             ))}
+            </div>
+
+            <div className="pt-5 border-t border-[#E5E7EB] space-y-4">
+              <h3 className="text-base font-semibold text-[#202124]">Contact Page Content</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-[#202124] mb-1.5">Hero Title</label>
+                  <input
+                    type="text"
+                    value={contactPage.hero_title || ''}
+                    onChange={(e) => setContactPage({ ...contactPage, hero_title: e.target.value })}
+                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-[#202124] mb-1.5">Hero Subtitle</label>
+                  <input
+                    type="text"
+                    value={contactPage.hero_subtitle || ''}
+                    onChange={(e) => setContactPage({ ...contactPage, hero_subtitle: e.target.value })}
+                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-[#202124] mb-1.5">Hero Description</label>
+                <textarea
+                  rows={2}
+                  value={contactPage.hero_description || ''}
+                  onChange={(e) => setContactPage({ ...contactPage, hero_description: e.target.value })}
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {(contactPage.cards || []).map((card, idx) => (
+                  <div key={idx} className="p-3.5 border border-[#E5E7EB] rounded-lg space-y-2.5 bg-[#F9FAFB]">
+                    <div className="text-xs font-semibold text-[#667085] uppercase">Card {idx + 1}</div>
+                    <input
+                      type="text"
+                      placeholder="Card Title"
+                      value={card.title || ''}
+                      onChange={(e) => {
+                        const next = [...contactPage.cards];
+                        next[idx] = { ...next[idx], title: e.target.value };
+                        setContactPage({ ...contactPage, cards: next });
+                      }}
+                      className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+                    />
+                    <textarea
+                      rows={2}
+                      placeholder="Card Description"
+                      value={card.desc || ''}
+                      onChange={(e) => {
+                        const next = [...contactPage.cards];
+                        next[idx] = { ...next[idx], desc: e.target.value };
+                        setContactPage({ ...contactPage, cards: next });
+                      }}
+                      className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         )}
 

@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { useSite } from "../context/SiteContext";
 
 import PublicLayout from "../layouts/PublicLayout";
 import AdminLayout from "../layouts/AdminLayout";
@@ -27,6 +28,25 @@ import AdminProfile from "../pages/admin/AdminProfile";
 import ProtectedRoute from "../components/admin/ProtectedRoute";
 
 function AppRoutes() {
+  const { navigation } = useSite();
+
+  const dynamicBuiltInRoutes = (navigation || [])
+    .filter((item) => item.url && item.url.startsWith("/") && item.url !== "/")
+    .map((item) => {
+      const label = (item.label || "").toLowerCase();
+      if (label.includes("client") || label.includes("partner")) {
+        return <Route key={`nav-client-${item.id}`} path={item.url} element={<Clients />} />;
+      }
+      if (label.includes("about")) {
+        return <Route key={`nav-about-${item.id}`} path={item.url} element={<About />} />;
+      }
+      if (label.includes("contact")) {
+        return <Route key={`nav-contact-${item.id}`} path={item.url} element={<Contact />} />;
+      }
+      return null;
+    })
+    .filter(Boolean);
+
   return (
     <Routes>
       {/* Public Website */}
@@ -35,6 +55,7 @@ function AppRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/clients" element={<Clients />} />
         <Route path="/contact" element={<Contact />} />
+        {dynamicBuiltInRoutes}
         <Route path="/:slug" element={<DynamicPage />} />
       </Route>
 

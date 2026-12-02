@@ -18,6 +18,24 @@ export default function Contact() {
   const { settings } = useSite();
   const general = settings.general || {};
   const social = settings.social || {};
+  const contactPage = settings.contact_page || {};
+
+  const defaultCards = [
+    {
+      title: 'Business Inquiries',
+      desc: 'Questions about our services, pricing, or enterprise solutions.'
+    },
+    {
+      title: 'Partnership Opportunities',
+      desc: 'Collaborate with Sky Tracker BD on regional and global initiatives.'
+    },
+    {
+      title: 'Project Discussions',
+      desc: 'Share your project requirements and get a tailored consultation.'
+    }
+  ];
+  const cardIcons = [Briefcase, Handshake, MessageSquare];
+  const cards = contactPage.cards?.length ? contactPage.cards : defaultCards;
 
   const [form, setForm] = useState({
     name: '',
@@ -75,13 +93,14 @@ export default function Contact() {
           <div className="w-12 h-1 bg-[#22C55E]" />
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#FFFFFF]">
-            LET&apos;S TALK<span className="text-[#22C55E]">.</span>
+            {contactPage.hero_title || "LET'S TALK"}<span className="text-[#22C55E]">.</span>
           </h1>
           <h2 className="text-lg sm:text-xl font-semibold tracking-wide text-[#22C55E] uppercase">
-            LET&apos;S CREATE SOMETHING GREAT.
+            {contactPage.hero_subtitle || "LET'S CREATE SOMETHING GREAT."}
           </h2>
           <p className="text-sm sm:text-base text-[#AAAAAA] max-w-2xl leading-relaxed">
-            Reach out to {general.company_name || 'Sky Tracker BD'} for inquiries, partnerships, or project discussions. Our team is ready to assist you.
+            {contactPage.hero_description ||
+              `Reach out to ${general.company_name || 'Sky Tracker BD'} for inquiries, partnerships, or project discussions. Our team is ready to assist you.`}
           </p>
         </div>
 
@@ -224,27 +243,11 @@ export default function Contact() {
 
         {/* 4. Additional Information */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {[
-            {
-              icon: Briefcase,
-              title: 'Business Inquiries',
-              desc: 'Questions about our services, pricing, or enterprise solutions.'
-            },
-            {
-              icon: Handshake,
-              title: 'Partnership Opportunities',
-              desc: 'Collaborate with Sky Tracker BD on regional and global initiatives.'
-            },
-            {
-              icon: MessageSquare,
-              title: 'Project Discussions',
-              desc: 'Share your project requirements and get a tailored consultation.'
-            }
-          ].map((item) => {
-            const Icon = item.icon;
+          {cards.map((item, idx) => {
+            const Icon = cardIcons[idx % cardIcons.length];
             return (
               <div
-                key={item.title}
+                key={idx}
                 className="bg-[#151515] border border-[#333333] hover:border-[#22C55E]/60 rounded-xl p-6 space-y-2.5 transition"
               >
                 <Icon className="w-5 h-5 text-[#22C55E]" />
@@ -255,7 +258,7 @@ export default function Contact() {
           })}
         </div>
 
-        {/* 5. Location */}
+        {/* 5. Location
         <div className="bg-[#151515] border border-[#333333] rounded-xl overflow-hidden">
           {general.address ? (
             <iframe
@@ -274,6 +277,7 @@ export default function Contact() {
             </div>
           )}
         </div>
+        */}
       </div>
     </div>
   );

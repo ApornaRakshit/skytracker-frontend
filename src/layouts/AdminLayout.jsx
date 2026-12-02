@@ -42,6 +42,7 @@ const menuGroups = [
     items: [
       { name: 'Homepage Manager', icon: Home, path: '/admin/homepage' },
       { name: 'About Us Manager', icon: FileText, path: '/admin/about' },
+      { name: 'Contact Us Manager', icon: FileText, path: '/admin/settings?tab=contact' },
       { name: 'Pages Manager', icon: FileText, path: '/admin/pages' },
       { name: 'Clients Manager', icon: Users, path: '/admin/clients' },
       { name: 'Navigation Manager', icon: Compass, path: '/admin/navigation' }

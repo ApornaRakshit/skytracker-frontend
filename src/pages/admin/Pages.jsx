@@ -1,22 +1,35 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Plus, Edit2, Trash2, Globe, FileText, X, ExternalLink } from 'lucide-react';
+import { Plus, Edit2, Trash2, Globe, FileText, X, ExternalLink, Save, Monitor, Tablet, Smartphone } from 'lucide-react';
+import { Puck } from '@puckeditor/core';
 import api from '../../services/api';
-import SummernoteEditor from '../../components/SummernoteEditor';
+import { puckConfig } from '../../components/puck/puckConfig';
+import TiptapEditor from '../../components/TiptapEditor';
+
+const EMPTY_PUCK_DATA = {
+  root: { props: {} },
+  content: [],
+  zones: {}
+};
 
 export default function Pages() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [pages, setPages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [editorMode, setEditorMode] = useState('puck'); // 'puck' | 'tiptap'
+  const [viewport, setViewport] = useState('desktop'); // 'desktop' | 'tablet' | 'mobile'
+  const [legacyBody, setLegacyBody] = useState('');
+  const [puckData, setPuckData] = useState(EMPTY_PUCK_DATA);
+  const puckDataRef = useRef(EMPTY_PUCK_DATA);
   const [form, setForm] = useState({
     title: '',
     slug: '',
     excerpt: '',
     status: 'draft',
     meta_title: '',
-    meta_description: '',
-    body: ''
+    meta_description: ''
   });
 
   const loadPages = async () => {
@@ -39,9 +52,9 @@ export default function Pages() {
             excerpt: '',
             status: 'published',
             meta_title: '',
-            meta_description: '',
-            body: ''
+            meta_description: ''
           });
+          setPuckData(EMPTY_PUCK_DATA);
         }
         setSearchParams({}, { replace: true });
       }
@@ -62,15 +75,16 @@ export default function Pages() {
       excerpt: '',
       status: 'draft',
       meta_title: '',
-      meta_description: '',
-      body: ''
+      meta_description: ''
     });
+    setPuckData(EMPTY_PUCK_DATA);
   };
 
   const openEdit = async (page) => {
     const res = await api.get(`/admin/pages/${page.id}`);
     const p = res.data.page;
-    const firstSection = p.sections?.[0]?.content?.body || '';
+    const puckSection = p.sections?.find((s) => s.section_type === 'puck');
+
     setEditing(p.id);
     setForm({
       title: p.title || '',
@@ -78,38 +92,70 @@ export default function Pages() {
       excerpt: p.excerpt || '',
       status: p.status || 'draft',
       meta_title: p.meta_title || '',
-      meta_description: p.meta_description || '',
-      body: firstSection
+      meta_description: p.meta_description || ''
     });
+
+    if (puckSection?.content && Array.isArray(puckSection.content.content)) {
+      setEditorMode('puck');
+      setPuckData(puckSection.content);
+      puckDataRef.current = puckSection.content;
+      setLegacyBody('');
+    } else {
+      const legacyHtml = p.sections?.[0]?.content?.body || '';
+      setEditorMode(legacyHtml ? 'tiptap' : 'puck');
+      setLegacyBody(legacyHtml);
+      setPuckData(EMPTY_PUCK_DATA);
+      puckDataRef.current = EMPTY_PUCK_DATA;
+    }
   };
 
-  const handleSave = async (e) => {
-    e.preventDefault();
-    const payload = {
-      title: form.title,
-      slug: form.slug || form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      excerpt: form.excerpt,
-      status: form.status,
-      meta_title: form.meta_title,
-      meta_description: form.meta_description,
-      sections: [
-        {
-          section_type: 'rich_text',
-          section_title: form.title,
-          content: { body: form.body },
-          sort_order: 0,
-          is_visible: true
-        }
-      ]
-    };
-
-    if (editing === 'new') {
-      await api.post('/admin/pages', payload);
-    } else {
-      await api.put(`/admin/pages/${editing}`, payload);
+  const handleSave = async (targetStatus) => {
+    if (!form.title.trim()) {
+      alert('Please enter a Page Title before saving.');
+      return;
     }
-    setEditing(null);
-    loadPages();
+    setSaving(true);
+    try {
+      const finalStatus = targetStatus || form.status;
+      const payload = {
+        title: form.title,
+        slug: form.slug || form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        excerpt: form.excerpt,
+        status: finalStatus,
+        meta_title: form.meta_title,
+        meta_description: form.meta_description,
+        sections:
+          editorMode === 'puck'
+            ? [
+                {
+                  section_type: 'puck',
+                  section_title: form.title,
+                  content: puckDataRef.current,
+                  sort_order: 0,
+                  is_visible: true
+                }
+              ]
+            : [
+                {
+                  section_type: 'rich_text',
+                  section_title: form.title,
+                  content: { body: legacyBody },
+                  sort_order: 0,
+                  is_visible: true
+                }
+              ]
+      };
+
+      if (editing === 'new') {
+        await api.post('/admin/pages', payload);
+      } else {
+        await api.put(`/admin/pages/${editing}`, payload);
+      }
+      setEditing(null);
+      loadPages();
+    } finally {
+      setSaving(false);
+    }
   };
 
   const toggleStatus = async (page) => {
@@ -124,12 +170,135 @@ export default function Pages() {
     loadPages();
   };
 
+  if (editing !== null) {
+    return (
+      <div className="fixed inset-0 z-50 bg-white flex flex-col">
+        <div className="border-b border-[#E5E7EB] bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
+            <button
+              type="button"
+              onClick={() => setEditing(null)}
+              className="p-2 rounded-lg border border-[#E5E7EB] text-[#667085] hover:text-[#202124] hover:bg-[#F5F6F8]"
+              title="Back to Pages Manager"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <input
+              type="text"
+              placeholder="Page Title *"
+              value={form.title}
+              onChange={(e) => setForm({ ...form, title: e.target.value })}
+              className="bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-1.5 text-[#202124] text-sm font-medium outline-none w-48 sm:w-64"
+            />
+            <div className="flex items-center bg-[#F5F6F8] border border-[#E5E7EB] rounded-lg px-2.5 py-1.5 text-xs text-[#667085]">
+              <span>/</span>
+              <input
+                type="text"
+                placeholder="page-slug"
+                value={form.slug}
+                onChange={(e) => setForm({ ...form, slug: e.target.value })}
+                className="bg-transparent text-[#202124] outline-none ml-1 w-32 sm:w-40"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {editorMode === 'puck' && (
+              <div className="hidden sm:flex items-center bg-[#F5F6F8] border border-[#E5E7EB] rounded-lg p-0.5 mr-2">
+                <button
+                  type="button"
+                  onClick={() => setViewport('desktop')}
+                  className={`p-1.5 rounded-md ${viewport === 'desktop' ? 'bg-white shadow-xs text-[#ED1725]' : 'text-[#667085]'}`}
+                  title="Desktop Preview"
+                >
+                  <Monitor className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewport('tablet')}
+                  className={`p-1.5 rounded-md ${viewport === 'tablet' ? 'bg-white shadow-xs text-[#ED1725]' : 'text-[#667085]'}`}
+                  title="Tablet Preview"
+                >
+                  <Tablet className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewport('mobile')}
+                  className={`p-1.5 rounded-md ${viewport === 'mobile' ? 'bg-white shadow-xs text-[#ED1725]' : 'text-[#667085]'}`}
+                  title="Mobile Preview"
+                >
+                  <Smartphone className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => handleSave('draft')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F5F6F8] text-[#202124] text-xs sm:text-sm font-medium disabled:opacity-50"
+            >
+              <Save className="w-3.5 h-3.5" />
+              Save Draft
+            </button>
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => handleSave('published')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#ED1725] hover:bg-[#CB1220] text-white text-xs sm:text-sm font-medium disabled:opacity-50"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              {saving ? 'Saving...' : 'Publish'}
+            </button>
+          </div>
+        </div>
+
+        <div className="flex-1 min-h-0">
+          {editorMode === 'puck' ? (
+            <div className="h-full w-full overflow-auto bg-[#F3F4F6]">
+              <div
+                className="mx-auto h-full transition-all duration-200"
+                style={{
+                  maxWidth: viewport === 'mobile' ? '390px' : viewport === 'tablet' ? '768px' : '100%'
+                }}
+              >
+                <Puck
+                  key={editing}
+                  config={puckConfig}
+                  data={puckData}
+                  onChange={(data) => {
+                    puckDataRef.current = data;
+                  }}
+                  onPublish={() => handleSave('published')}
+                  iframe={{ enabled: false }}
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="h-full overflow-y-auto p-6 max-w-5xl mx-auto space-y-4">
+              <div className="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5 text-xs text-amber-800">
+                <span>Editing legacy HTML page in <strong>Tiptap Rich Text Editor</strong>.</span>
+                <button
+                  type="button"
+                  onClick={() => setEditorMode('puck')}
+                  className="px-3 py-1 rounded bg-white border border-amber-300 font-semibold hover:bg-amber-100"
+                >
+                  Switch to Puck Visual Builder
+                </button>
+              </div>
+              <TiptapEditor value={legacyBody} onChange={setLegacyBody} />
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-[#202124]">Pages Manager</h2>
-          <p className="text-sm text-[#667085] mt-1">Create, edit, publish, and manage website pages.</p>
+          <p className="text-sm text-[#667085] mt-1">Create, edit, publish, and manage website pages visually.</p>
         </div>
         <button
           onClick={openNew}
@@ -138,79 +307,6 @@ export default function Pages() {
           <Plus className="w-4 h-4" /> New Page
         </button>
       </div>
-
-      {editing && (
-        <form onSubmit={handleSave} className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-[#202124]">{editing === 'new' ? 'Create Page' : 'Edit Page'}</h3>
-            <button type="button" onClick={() => setEditing(null)} className="text-[#667085] hover:text-[#202124]">
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-[#202124] mb-1.5">Page Title *</label>
-              <input
-                type="text"
-                required
-                value={form.title}
-                onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-[#202124] text-sm outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#202124] mb-1.5">Slug *</label>
-              <input
-                type="text"
-                required
-                value={form.slug}
-                onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-[#202124] text-sm outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#202124] mb-1.5">Status</label>
-              <select
-                value={form.status}
-                onChange={(e) => setForm({ ...form, status: e.target.value })}
-                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] rounded-lg px-3.5 py-2.5 text-[#202124] text-sm outline-none"
-              >
-                <option value="draft">Draft</option>
-                <option value="published">Published</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#202124] mb-1.5">Excerpt</label>
-              <input
-                type="text"
-                value={form.excerpt}
-                onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
-                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-[#202124] text-sm outline-none"
-              />
-            </div>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[#202124] mb-1.5">Page Content</label>
-            <SummernoteEditor
-              value={form.body}
-              onChange={(html) => setForm((prev) => ({ ...prev, body: html }))}
-              placeholder="Write page content here..."
-            />
-          </div>
-          <div className="flex justify-end gap-3">
-            <button
-              type="button"
-              onClick={() => setEditing(null)}
-              className="px-4 py-2 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] hover:bg-[#F5F6F8] text-[#202124] text-sm font-medium"
-            >
-              Cancel
-            </button>
-            <button type="submit" className="px-5 py-2 rounded-lg bg-[#ED1725] hover:bg-[#CB1220] text-white text-sm font-medium">
-              Save Page
-            </button>
-          </div>
-        </form>
-      )}
 
       <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl shadow-xs overflow-hidden">
         {loading ? (
@@ -251,10 +347,10 @@ export default function Pages() {
                   >
                     <ExternalLink className="w-4 h-4" />
                   </a>
-                  <button onClick={() => openEdit(p)} className="text-[#667085] hover:text-[#202124] p-1.5">
+                  <button onClick={() => openEdit(p)} className="text-[#667085] hover:text-[#202124] p-1.5" title="Edit in Visual Builder">
                     <Edit2 className="w-4 h-4" />
                   </button>
-                  <button onClick={() => handleDelete(p.id)} className="text-[#DC2626] hover:bg-red-50 rounded p-1.5">
+                  <button onClick={() => handleDelete(p.id)} className="text-[#DC2626] hover:bg-red-50 rounded p-1.5" title="Delete Page">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>

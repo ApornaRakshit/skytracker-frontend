@@ -11,4 +11,13 @@ const api = axios.create({
   }
 });
 
+export function resolveMediaUrl(url) {
+  if (!url || typeof url !== 'string') return url;
+  if (url.startsWith('/uploads/')) {
+    const apiOrigin = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
+    return `${apiOrigin}${url}`;
+  }
+  return url;
+}
+
 export default api;
