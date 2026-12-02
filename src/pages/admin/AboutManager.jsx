@@ -94,7 +94,7 @@ export default function AboutManager() {
               type="checkbox"
               checked={sec.visible !== false}
               onChange={(e) => updateSection(sectionKey, 'visible', e.target.checked)}
-              className="rounded border-gray-300 text-[#ED1725]"
+              className="rounded border-gray-300 text-[#22C55E]"
             />
             Visible
           </label>
@@ -135,7 +135,7 @@ export default function AboutManager() {
             <label className="block text-sm font-medium text-gray-700 mb-1">Icon / Accent Color</label>
             <input
               type="color"
-              value={sec.icon_color || '#ED1725'}
+              value={sec.icon_color || '#22C55E'}
               onChange={(e) => updateSection(sectionKey, 'icon_color', e.target.value)}
               className="h-10 w-20 border border-gray-300 rounded cursor-pointer"
             />
@@ -186,7 +186,7 @@ export default function AboutManager() {
             <button
               type="button"
               onClick={() => updateSection(sectionKey, 'paragraphs', [...paragraphs, ''])}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#ED1725] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#22C55E] hover:underline"
             >
               <Plus className="w-3.5 h-3.5" /> Add Paragraph
             </button>
@@ -246,7 +246,7 @@ export default function AboutManager() {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#ED1725] text-white rounded-lg text-sm font-medium hover:bg-[#c8121e] disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#22C55E] text-white rounded-lg text-sm font-medium hover:bg-[#c8121e] disabled:opacity-60"
           >
             <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Changes'}
           </button>
@@ -272,7 +272,7 @@ export default function AboutManager() {
               type="button"
               onClick={() => setActiveTab(t.id)}
               className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition ${
-                activeTab === t.id ? 'bg-[#ED1725] text-white' : 'text-gray-700 hover:bg-gray-100'
+                activeTab === t.id ? 'bg-[#22C55E] text-white' : 'text-gray-700 hover:bg-gray-100'
               }`}
             >
               {t.label}
@@ -290,7 +290,7 @@ export default function AboutManager() {
                     type="checkbox"
                     checked={form.about_hero.visible !== false}
                     onChange={(e) => updateSection('about_hero', 'visible', e.target.checked)}
-                    className="rounded border-gray-300 text-[#ED1725]"
+                    className="rounded border-gray-300 text-[#22C55E]"
                   />
                   Enable Hero
                 </label>
@@ -369,7 +369,7 @@ export default function AboutManager() {
                     <input
                       type="color"
                       title="Accent Color"
-                      value={form.about_hero.accent_color || '#ED1725'}
+                      value={form.about_hero.accent_color || '#22C55E'}
                       onChange={(e) => updateSection('about_hero', 'accent_color', e.target.value)}
                       className="h-10 w-14 border border-gray-300 rounded cursor-pointer"
                     />
@@ -388,7 +388,7 @@ export default function AboutManager() {
                     id="diagAccent"
                     checked={form.about_hero.show_diagonal_accent !== false}
                     onChange={(e) => updateSection('about_hero', 'show_diagonal_accent', e.target.checked)}
-                    className="rounded border-gray-300 text-[#ED1725]"
+                    className="rounded border-gray-300 text-[#22C55E]"
                   />
                   <label htmlFor="diagAccent" className="text-sm font-medium text-gray-700">
                     Show Red Diagonal Accent

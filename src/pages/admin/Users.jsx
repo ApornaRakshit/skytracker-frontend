@@ -82,7 +82,7 @@ export default function Users() {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Full name"
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
           />
         </div>
         <div>
@@ -93,7 +93,7 @@ export default function Users() {
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="admin@skytrackerbd.com"
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
           />
         </div>
         <div>
@@ -104,7 +104,7 @@ export default function Users() {
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
             placeholder="••••••••"
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
           />
         </div>
         <div>
@@ -121,7 +121,7 @@ export default function Users() {
         </div>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 bg-[#ED1725] hover:bg-[#CB1220] text-white px-4 py-2.5 rounded-lg text-sm font-medium"
+          className="inline-flex items-center justify-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white px-4 py-2.5 rounded-lg text-sm font-medium"
         >
           <UserPlus className="w-4 h-4" /> Add User
         </button>
@@ -131,12 +131,12 @@ export default function Users() {
         {users.map((u) => (
           <div key={u.id} className="flex flex-wrap items-center justify-between p-4 gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-[#ED1725]/10 text-[#ED1725] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-[#22C55E]/10 text-[#22C55E] flex items-center justify-center">
                 <Shield className="w-4 h-4" />
               </div>
               <div>
                 <div className="text-sm font-semibold text-[#202124]">
-                  {u.name} {u.id === currentAdmin?.id && <span className="text-xs text-[#ED1725]">(You)</span>}
+                  {u.name} {u.id === currentAdmin?.id && <span className="text-xs text-[#22C55E]">(You)</span>}
                 </div>
                 <div className="text-xs text-[#667085]">{u.email} • {u.role}</div>
               </div>

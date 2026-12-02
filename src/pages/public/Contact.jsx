@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Mail,
+  Phone,
+  Clock,
   MapPin,
   Send,
   CheckCircle2,
@@ -45,6 +47,7 @@ export default function Contact() {
   });
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });
+  const [emailError, setEmailError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -54,6 +57,12 @@ export default function Contact() {
       setStatus({ type: 'error', message: 'Please fill in all required fields.' });
       return;
     }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
+      setEmailError('Please enter a proper email address.');
+      return;
+    }
+    setEmailError('');
 
     setSubmitting(true);
     setStatus({ type: '', message: '' });
@@ -81,6 +90,7 @@ export default function Contact() {
     <div className="min-h-screen bg-[#3a3a3c] text-[#FFFFFF] pt-14 pb-52 sm:pb-56 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-14">
         {/* 1. Contact Hero */}
+        {contactPage.show_hero !== false && (
         <div className="space-y-4 border-b border-[#333333] pb-10">
           <div className="text-xs uppercase tracking-widest text-[#AAAAAA]">
             <Link to="/" className="hover:text-[#FFFFFF] transition">
@@ -103,11 +113,14 @@ export default function Contact() {
               `Reach out to ${general.company_name || 'Sky Tracker BD'} for inquiries, partnerships, or project discussions. Our team is ready to assist you.`}
           </p>
         </div>
+        )}
 
         {/* 2 & 3. Two-Column Contact Info + Contact Form */}
+        {(contactPage.show_info !== false || contactPage.show_form !== false) && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Contact Information */}
-          <div className="md:col-span-5 space-y-6">
+          {contactPage.show_info !== false && (
+          <div className={contactPage.show_form !== false ? 'md:col-span-5 space-y-6' : 'md:col-span-12 space-y-6'}>
             <div className="bg-[#151515] border border-[#333333] rounded-xl p-6 sm:p-7 space-y-5">
               <h3 className="text-lg font-bold text-[#FFFFFF] tracking-wide uppercase">
                 Contact Information
@@ -123,6 +136,33 @@ export default function Contact() {
                     </div>
                   </div>
                 </div>
+                {general.phone && (
+                  <div className="flex items-start gap-3.5">
+                    <Phone className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="text-xs text-[#AAAAAA] uppercase tracking-wider">Phone</div>
+                      <div className="text-[#FFFFFF] font-medium mt-0.5">{general.phone}</div>
+                    </div>
+                  </div>
+                )}
+                {general.address && (
+                  <div className="flex items-start gap-3.5">
+                    <MapPin className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="text-xs text-[#AAAAAA] uppercase tracking-wider">Office Address</div>
+                      <div className="text-[#FFFFFF] font-medium mt-0.5">{general.address}</div>
+                    </div>
+                  </div>
+                )}
+                {general.business_hours && (
+                  <div className="flex items-start gap-3.5">
+                    <Clock className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="text-xs text-[#AAAAAA] uppercase tracking-wider">Business Hours</div>
+                      <div className="text-[#FFFFFF] font-medium mt-0.5">{general.business_hours}</div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {socialEntries.length > 0 && (
@@ -148,11 +188,14 @@ export default function Contact() {
               )}
             </div>
           </div>
+          )}
 
           {/* Contact Form */}
+          {contactPage.show_form !== false && (
           <form
             onSubmit={handleSubmit}
-            className="md:col-span-7 bg-[#151515] border border-[#333333] rounded-xl p-6 sm:p-8 space-y-5"
+            noValidate
+            className={`${contactPage.show_info !== false ? 'md:col-span-7' : 'md:col-span-12'} bg-[#151515] border border-[#333333] rounded-xl p-6 sm:p-8 space-y-5`}
           >
             <h3 className="text-lg font-bold text-[#FFFFFF] tracking-wide uppercase">
               Send a Message
@@ -209,10 +252,16 @@ export default function Contact() {
                   type="email"
                   required
                   value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  onChange={(e) => {
+                    setForm({ ...form, email: e.target.value });
+                    if (emailError) setEmailError('');
+                  }}
                   placeholder="you@example.com"
-                  className="w-full bg-[#080808] border border-[#333333] focus:border-[#22C55E] rounded-lg px-3.5 py-3 text-sm text-[#FFFFFF] placeholder-[#666666] outline-none transition"
+                  className={`w-full bg-[#080808] border rounded-lg px-3.5 py-3 text-sm text-[#FFFFFF] placeholder-[#666666] outline-none transition ${
+                    emailError ? 'border-amber-400 focus:border-amber-400' : 'border-[#333333] focus:border-[#22C55E]'
+                  }`}
                 />
+                {emailError && <p className="text-xs text-amber-400 mt-1.5">{emailError}</p>}
               </div>
             </div>
 
@@ -239,9 +288,12 @@ export default function Contact() {
               {submitting ? 'Sending...' : 'Send Message'}
             </button>
           </form>
+          )}
         </div>
+        )}
 
         {/* 4. Additional Information */}
+        {contactPage.show_cards !== false && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {cards.map((item, idx) => {
             const Icon = cardIcons[idx % cardIcons.length];
@@ -257,27 +309,19 @@ export default function Contact() {
             );
           })}
         </div>
+        )}
 
-        {/* 5. Location
-        <div className="bg-[#151515] border border-[#333333] rounded-xl overflow-hidden">
-          {general.address ? (
+        {/* 5. Location */}
+        {contactPage.show_map !== false && general.address && (
+          <div className="bg-[#151515] border border-[#333333] rounded-xl overflow-hidden">
             <iframe
               title="Office Location"
               src={`https://maps.google.com/maps?q=${encodeURIComponent(general.address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
               className="w-full h-72 border-0 grayscale invert contrast-90"
               loading="lazy"
             />
-          ) : (
-            <div className="h-56 flex flex-col items-center justify-center text-center p-6 space-y-2">
-              <MapPin className="w-7 h-7 text-[#22C55E]" />
-              <div className="text-sm font-medium text-[#FFFFFF]">Location Map</div>
-              <p className="text-xs text-[#AAAAAA] max-w-md">
-                Configure your verified office address in Website Settings to display the interactive Google Map here.
-              </p>
-            </div>
-          )}
-        </div>
-        */}
+          </div>
+        )}
       </div>
     </div>
   );

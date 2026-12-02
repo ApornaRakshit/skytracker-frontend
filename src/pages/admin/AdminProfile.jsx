@@ -56,7 +56,7 @@ export default function AdminProfile() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
           />
         </div>
         <div>
@@ -66,7 +66,7 @@ export default function AdminProfile() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
           />
         </div>
         <div>
@@ -75,7 +75,7 @@ export default function AdminProfile() {
             type="password"
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
           />
         </div>
         <div>
@@ -84,7 +84,7 @@ export default function AdminProfile() {
             type="password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
           />
         </div>
       </div>
@@ -92,7 +92,7 @@ export default function AdminProfile() {
       <button
         type="submit"
         disabled={saving}
-        className="inline-flex items-center gap-2 bg-[#ED1725] hover:bg-[#CB1220] text-white px-5 py-2.5 rounded-lg text-sm font-medium disabled:opacity-50"
+        className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white px-5 py-2.5 rounded-lg text-sm font-medium disabled:opacity-50"
       >
         <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Profile'}
       </button>

@@ -11,7 +11,8 @@ const DEFAULT_GENERAL = {
   business_hours: 'Sunday – Thursday, 9:00 AM – 6:00 PM',
   webmail_url: '',
   seo_title: 'Sky Tracker BD',
-  seo_description: ''
+  seo_description: '',
+  enable_logs_delete: false
 };
 
 const DEFAULT_SOCIAL = {
@@ -34,7 +35,24 @@ const DEFAULT_MAIL = {
   receiver_email: ''
 };
 
+const DEFAULT_THEME = {
+  home_bg: '#080808',
+  about_bg: '#3a3a3c',
+  clients_bg: '#3a3a3c',
+  contact_bg: '#3a3a3c',
+  custom_bg: '#ffffff',
+  footer_bg: '#000000',
+  navbar_bg: '#000000',
+  navbar_glass: true,
+  navbar_sticky: true
+};
+
 const DEFAULT_CONTACT_PAGE = {
+  show_hero: true,
+  show_info: true,
+  show_form: true,
+  show_cards: true,
+  show_map: true,
   hero_title: "LET'S TALK",
   hero_subtitle: "LET'S CREATE SOMETHING GREAT.",
   hero_description:
@@ -63,6 +81,7 @@ export default function Settings() {
   const [social, setSocial] = useState(DEFAULT_SOCIAL);
   const [mail, setMail] = useState(DEFAULT_MAIL);
   const [contactPage, setContactPage] = useState(DEFAULT_CONTACT_PAGE);
+  const [theme, setTheme] = useState(DEFAULT_THEME);
   const [savedMsg, setSavedMsg] = useState('');
 
   useEffect(() => {
@@ -72,6 +91,7 @@ export default function Settings() {
         if (res.data.settings?.general) setGeneral({ ...DEFAULT_GENERAL, ...res.data.settings.general });
         if (res.data.settings?.social) setSocial({ ...DEFAULT_SOCIAL, ...res.data.settings.social });
         if (res.data.settings?.mail) setMail({ ...DEFAULT_MAIL, ...res.data.settings.mail });
+        if (res.data.settings?.theme) setTheme({ ...DEFAULT_THEME, ...res.data.settings.theme });
         if (res.data.settings?.contact_page) {
           setContactPage({
             ...DEFAULT_CONTACT_PAGE,
@@ -89,7 +109,7 @@ export default function Settings() {
     e.preventDefault();
     await api.put('/admin/settings', {
       group: 'general',
-      settings: { general, social, mail, contact_page: contactPage }
+      settings: { general, social, mail, contact_page: contactPage, theme }
     });
     setSavedMsg('Settings saved!');
     setTimeout(() => setSavedMsg(''), 3000);
@@ -126,8 +146,74 @@ export default function Settings() {
                 type="text"
                 value={general.company_name || ''}
                 onChange={(e) => setGeneral({ ...general, company_name: e.target.value })}
-                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
               />
+            </div>
+            <label className="inline-flex items-center gap-2 text-sm font-medium text-[#202124] cursor-pointer pt-2">
+              <input
+                type="checkbox"
+                checked={Boolean(general.enable_logs_delete)}
+                onChange={(e) => setGeneral({ ...general, enable_logs_delete: e.target.checked })}
+                className="rounded border-gray-300"
+              />
+              Enable Activity Logs Delete Option (Show checkboxes & Trash Bin)
+            </label>
+
+            <div className="pt-5 border-t border-[#E5E7EB] space-y-4">
+              <h4 className="text-sm font-semibold text-[#202124]">Page & Footer Background Colors</h4>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {[
+                  ['Home Page', 'home_bg'],
+                  ['About Us', 'about_bg'],
+                  ['Clients', 'clients_bg'],
+                  ['Contact Us', 'contact_bg'],
+                  ['Custom Pages', 'custom_bg'],
+                  ['Footer', 'footer_bg']
+                ].map(([label, key]) => (
+                  <div key={key} className="flex items-center justify-between border border-[#E5E7EB] rounded-lg px-3 py-2">
+                    <span className="text-xs font-medium text-[#202124]">{label}</span>
+                    <input
+                      type="color"
+                      value={theme[key] || '#000000'}
+                      onChange={(e) => setTheme({ ...theme, [key]: e.target.value })}
+                      className="w-8 h-7 rounded cursor-pointer border-0 bg-transparent"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-5 border-t border-[#E5E7EB] space-y-4">
+              <h4 className="text-sm font-semibold text-[#202124]">Navigation Bar Appearance</h4>
+              <div className="flex flex-wrap items-center gap-6">
+                <div className="flex items-center gap-2.5 border border-[#E5E7EB] rounded-lg px-3 py-2">
+                  <span className="text-xs font-medium text-[#202124]">Navbar Color</span>
+                  <input
+                    type="color"
+                    value={theme.navbar_bg || '#000000'}
+                    onChange={(e) => setTheme({ ...theme, navbar_bg: e.target.value })}
+                    className="w-8 h-7 rounded cursor-pointer border-0 bg-transparent"
+                  />
+                </div>
+                <label className="inline-flex items-center gap-2 text-sm font-medium text-[#202124] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={theme.navbar_glass !== false}
+                    onChange={(e) => setTheme({ ...theme, navbar_glass: e.target.checked })}
+                    className="rounded border-gray-300"
+                  />
+                  Glass Effect
+                </label>
+                <label className="inline-flex items-center gap-2 text-sm font-medium text-[#202124] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={theme.navbar_sticky !== false}
+                    onChange={(e) => setTheme({ ...theme, navbar_sticky: e.target.checked })}
+                    className="rounded border-gray-300"
+                  />
+                  Sticky Navbar
+                </label>
+              </div>
             </div>
           </div>
         )}
@@ -147,14 +233,35 @@ export default function Settings() {
                   type="text"
                   value={general[key] || ''}
                   onChange={(e) => setGeneral({ ...general, [key]: e.target.value })}
-                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
               </div>
             ))}
             </div>
 
             <div className="pt-5 border-t border-[#E5E7EB] space-y-4">
-              <h3 className="text-base font-semibold text-[#202124]">Contact Page Content</h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-base font-semibold text-[#202124]">Contact Page Content</h3>
+                <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#202124]">
+                  {[
+                    ['Hero Section', 'show_hero'],
+                    ['Contact Info', 'show_info'],
+                    ['Contact Form', 'show_form'],
+                    ['Info Cards', 'show_cards'],
+                    ['Location Map', 'show_map']
+                  ].map(([label, key]) => (
+                    <label key={key} className="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={contactPage[key] !== false}
+                        onChange={(e) => setContactPage({ ...contactPage, [key]: e.target.checked })}
+                        className="rounded border-gray-300"
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-[#202124] mb-1.5">Hero Title</label>
@@ -162,7 +269,7 @@ export default function Settings() {
                     type="text"
                     value={contactPage.hero_title || ''}
                     onChange={(e) => setContactPage({ ...contactPage, hero_title: e.target.value })}
-                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                   />
                 </div>
                 <div>
@@ -171,7 +278,7 @@ export default function Settings() {
                     type="text"
                     value={contactPage.hero_subtitle || ''}
                     onChange={(e) => setContactPage({ ...contactPage, hero_subtitle: e.target.value })}
-                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                   />
                 </div>
               </div>
@@ -181,7 +288,7 @@ export default function Settings() {
                   rows={2}
                   value={contactPage.hero_description || ''}
                   onChange={(e) => setContactPage({ ...contactPage, hero_description: e.target.value })}
-                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -197,7 +304,7 @@ export default function Settings() {
                         next[idx] = { ...next[idx], title: e.target.value };
                         setContactPage({ ...contactPage, cards: next });
                       }}
-                      className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+                      className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
                     />
                     <textarea
                       rows={2}
@@ -208,11 +315,24 @@ export default function Settings() {
                         next[idx] = { ...next[idx], desc: e.target.value };
                         setContactPage({ ...contactPage, cards: next });
                       }}
-                      className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+                      className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
                     />
                   </div>
                 ))}
               </div>
+              {contactPage.show_map !== false && general.address && (
+                <div className="pt-2 space-y-1.5">
+                  <div className="text-xs font-medium text-[#667085]">Live Location Map Preview</div>
+                  <div className="rounded-lg overflow-hidden border border-[#E5E7EB]">
+                    <iframe
+                      title="Admin Office Location Preview"
+                      src={`https://maps.google.com/maps?q=${encodeURIComponent(general.address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+                      className="w-full h-56 border-0"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -227,7 +347,7 @@ export default function Settings() {
                   value={social[key] || ''}
                   onChange={(e) => setSocial({ ...social, [key]: e.target.value })}
                   placeholder={`https://${key}.com/...`}
-                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
               </div>
             ))}
@@ -275,7 +395,7 @@ export default function Settings() {
                   value={mail.smtp_host || ''}
                   onChange={(e) => setMail({ ...mail, smtp_host: e.target.value })}
                   placeholder="mail.yourdomain.com"
-                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
               </div>
 
@@ -287,7 +407,7 @@ export default function Settings() {
                     value={mail.smtp_port || ''}
                     onChange={(e) => setMail({ ...mail, smtp_port: e.target.value })}
                     placeholder="465"
-                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                   />
                 </div>
                 <div>
@@ -295,7 +415,7 @@ export default function Settings() {
                   <select
                     value={mail.smtp_encryption || 'ssl'}
                     onChange={(e) => setMail({ ...mail, smtp_encryption: e.target.value })}
-                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                    className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                   >
                     <option value="ssl">SSL/TLS (465)</option>
                     <option value="tls">STARTTLS (587)</option>
@@ -311,7 +431,7 @@ export default function Settings() {
                   value={mail.smtp_user || ''}
                   onChange={(e) => setMail({ ...mail, smtp_user: e.target.value })}
                   placeholder="noreply@yourdomain.com"
-                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
               </div>
 
@@ -323,7 +443,7 @@ export default function Settings() {
                   value={mail.smtp_pass || ''}
                   onChange={(e) => setMail({ ...mail, smtp_pass: e.target.value })}
                   placeholder="••••••••"
-                  className="w-full !bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm !text-[#202124] caret-[#202124] outline-none"
+                  className="w-full !bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm !text-[#202124] caret-[#202124] outline-none"
                 />
               </div>
 
@@ -334,7 +454,7 @@ export default function Settings() {
                   value={mail.from_name || ''}
                   onChange={(e) => setMail({ ...mail, from_name: e.target.value })}
                   placeholder="Sky Tracker BD"
-                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
               </div>
 
@@ -345,7 +465,7 @@ export default function Settings() {
                   value={mail.from_email || ''}
                   onChange={(e) => setMail({ ...mail, from_email: e.target.value })}
                   placeholder="noreply@yourdomain.com"
-                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
               </div>
 
@@ -356,7 +476,7 @@ export default function Settings() {
                   value={mail.receiver_email || ''}
                   onChange={(e) => setMail({ ...mail, receiver_email: e.target.value })}
                   placeholder="admin@yourdomain.com"
-                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
               </div>
             </div>
@@ -368,7 +488,7 @@ export default function Settings() {
                 value={general.webmail_url || ''}
                 onChange={(e) => setGeneral({ ...general, webmail_url: e.target.value })}
                 placeholder="https://webmail.skytrackerbd.biz"
-                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
               />
             </div>
           </div>
@@ -382,7 +502,7 @@ export default function Settings() {
                 type="text"
                 value={general.seo_title || ''}
                 onChange={(e) => setGeneral({ ...general, seo_title: e.target.value })}
-                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
               />
             </div>
             <div>
@@ -391,7 +511,7 @@ export default function Settings() {
                 rows={3}
                 value={general.seo_description || ''}
                 onChange={(e) => setGeneral({ ...general, seo_description: e.target.value })}
-                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
               />
             </div>
           </div>
@@ -399,7 +519,7 @@ export default function Settings() {
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 bg-[#ED1725] hover:bg-[#CB1220] text-white px-5 py-2.5 rounded-lg text-sm font-medium"
+          className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white px-5 py-2.5 rounded-lg text-sm font-medium"
         >
           <Save className="w-4 h-4" /> Save Settings
         </button>

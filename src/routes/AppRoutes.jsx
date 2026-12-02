@@ -19,6 +19,7 @@ import ClientsManager from "../pages/admin/Clients";
 import Messages from "../pages/admin/Messages";
 import Media from "../pages/admin/Media";
 import Settings from "../pages/admin/Settings";
+import SeoCenter from "../pages/admin/SeoCenter";
 import Users from "../pages/admin/Users";
 import NavigationManager from "../pages/admin/NavigationManager";
 import ActivityLogs from "../pages/admin/ActivityLogs";
@@ -28,7 +29,8 @@ import AdminProfile from "../pages/admin/AdminProfile";
 import ProtectedRoute from "../components/admin/ProtectedRoute";
 
 function AppRoutes() {
-  const { navigation } = useSite();
+  const { navigation, settings } = useSite();
+  const pageModes = settings?.page_modes || {};
 
   const dynamicBuiltInRoutes = (navigation || [])
     .filter((item) => item.url && item.url.startsWith("/") && item.url !== "/")
@@ -51,10 +53,10 @@ function AppRoutes() {
     <Routes>
       {/* Public Website */}
       <Route element={<PublicLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/clients" element={<Clients />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/" element={pageModes.home === "puck" ? <DynamicPage /> : <Home />} />
+        <Route path="/about" element={pageModes.about === "puck" ? <DynamicPage /> : <About />} />
+        <Route path="/clients" element={pageModes.clients === "puck" ? <DynamicPage /> : <Clients />} />
+        <Route path="/contact" element={pageModes.contact === "puck" ? <DynamicPage /> : <Contact />} />
         {dynamicBuiltInRoutes}
         <Route path="/:slug" element={<DynamicPage />} />
       </Route>
@@ -73,6 +75,7 @@ function AppRoutes() {
           <Route path="messages" element={<Messages />} />
           <Route path="media" element={<Media />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="seo" element={<SeoCenter />} />
           <Route path="users" element={<Users />} />
           <Route path="navigation" element={<NavigationManager />} />
           <Route path="logs" element={<ActivityLogs />} />

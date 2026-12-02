@@ -20,6 +20,7 @@ export default function Clients() {
           {clientsSettings.watermark || 'CLIENTS'}
         </div>
 
+        {clientsSettings.show_hero !== false && (
         <div className="clients-intro">
           <div className="clients-breadcrumb">
             <Link to="/">HOME</Link>
@@ -34,8 +35,9 @@ export default function Clients() {
             </span>
           </div>
         </div>
+        )}
 
-        {loading ? (
+        {clientsSettings.show_grid !== false && (loading ? (
           <div style={{ color: '#aaa', fontSize: '14px', padding: '40px 0' }}>
             Loading clients...
           </div>
@@ -61,8 +63,9 @@ export default function Clients() {
               </div>
             ))}
           </div>
-        )}
+        ))}
 
+        {clientsSettings.show_footer !== false && (
         <div className="clients-caption">
           <span>
             {(general.company_name || 'SKY TRACKER BD').toUpperCase()} —{' '}
@@ -70,6 +73,7 @@ export default function Clients() {
           </span>
           <span>{clientsSettings.trusted_label || 'TRUSTED PARTNERS'}</span>
         </div>
+        )}
       </div>
     </div>
   );

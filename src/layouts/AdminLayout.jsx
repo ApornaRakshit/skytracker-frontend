@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
-import { useSite } from '../context/SiteContext';
-import { getMediaUrl } from '../utils/mediaUrl';
+
 import skytrackerLogo from '../assets/images/skytracker-logo.png';
 import {
   LayoutDashboard,
@@ -9,8 +8,6 @@ import {
   FileText,
   Users,
   Mail,
-  Image,
-  Settings,
   LogOut,
   Menu,
   X,
@@ -22,13 +19,14 @@ import {
   Compass,
   Palette,
   Phone,
-  Share2,
   Globe,
   Search,
   Shield,
   Activity,
   Database,
-  UserCircle
+  UserCircle,
+  Image,
+  Plus
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -40,12 +38,19 @@ const menuGroups = [
   {
     title: 'WEBSITE MANAGEMENT',
     items: [
-      { name: 'Homepage Manager', icon: Home, path: '/admin/homepage' },
-      { name: 'About Us Manager', icon: FileText, path: '/admin/about' },
-      { name: 'Contact Us Manager', icon: FileText, path: '/admin/settings?tab=contact' },
-      { name: 'Pages Manager', icon: FileText, path: '/admin/pages' },
-      { name: 'Clients Manager', icon: Users, path: '/admin/clients' },
-      { name: 'Navigation Manager', icon: Compass, path: '/admin/navigation' }
+      { name: 'Navigation Management', icon: Compass, path: '/admin/navigation' },
+      {
+        name: 'Page Management',
+        icon: FileText,
+        path: '/admin/pages',
+        children: [
+          { name: 'Home Page', icon: Home, path: '/admin/homepage' },
+          { name: 'About Us', icon: FileText, path: '/admin/about' },
+          { name: 'Clients', icon: Users, path: '/admin/clients' },
+          { name: 'Contact Us', icon: Phone, path: '/admin/settings?tab=contact' },
+          { name: 'Create New Page', icon: Plus, path: '/admin/pages?create=1' }
+        ]
+      }
     ]
   },
   {
@@ -56,9 +61,9 @@ const menuGroups = [
     title: 'WEBSITE SETTINGS',
     items: [
       { name: 'Branding & Appearance', icon: Palette, path: '/admin/settings?tab=branding' },
-      { name: 'Contact Information', icon: Phone, path: '/admin/settings?tab=contact' },
+      { name: 'Media Library', icon: Image, path: '/admin/media' },
       { name: 'Webmail Settings', icon: Globe, path: '/admin/settings?tab=webmail' },
-      { name: 'SEO Settings', icon: Search, path: '/admin/settings?tab=seo' }
+      { name: 'SEO Control Center', icon: Search, path: '/admin/seo' }
     ]
   },
   {
@@ -97,6 +102,7 @@ export default function AdminLayout() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [pagesOpen, setPagesOpen] = useState(true);
   const [profileOpen, setProfileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -178,24 +184,56 @@ export default function AdminLayout() {
                     ? currentFull === item.path
                     : undefined;
                   return (
-                    <NavLink
-                      key={item.path}
-                      to={item.path}
-                      end={item.path === '/admin'}
-                      onClick={() => setMobileOpen(false)}
-                      className={({ isActive }) => {
-                        const active = isTabActive !== undefined ? isTabActive : isActive;
-                        return `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                          active
-                            ? 'bg-[#ED1725]/10 text-[#ED1725] border-l-4 border-[#ED1725]'
-                            : 'text-[#202124] hover:bg-[#F5F6F8]'
-                        } ${collapsed ? 'justify-center px-2' : ''}`;
-                      }}
-                      title={collapsed ? item.name : undefined}
-                    >
-                      <Icon className="w-4 h-4 shrink-0" />
-                      {!collapsed && <span className="truncate">{item.name}</span>}
-                    </NavLink>
+                    <div key={item.path}>
+                      <NavLink
+                        to={item.path}
+                        end={item.path === '/admin'}
+                        onClick={() => {
+                          setMobileOpen(false);
+                          if (item.children) setPagesOpen((prev) => !prev);
+                        }}
+                        className={({ isActive }) => {
+                          const active = isTabActive !== undefined ? isTabActive : isActive;
+                          return `flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                            active
+                              ? 'bg-[#22C55E]/10 text-[#22C55E] border-l-4 border-[#22C55E]'
+                              : 'text-[#202124] hover:bg-[#F5F6F8]'
+                          } ${collapsed ? 'justify-center px-2' : ''}`;
+                        }}
+                        title={collapsed ? item.name : undefined}
+                      >
+                        <span className="flex items-center gap-3 min-w-0">
+                          <Icon className="w-4 h-4 shrink-0" />
+                          {!collapsed && <span className="truncate">{item.name}</span>}
+                        </span>
+                        {!collapsed && item.children && (
+                          <ChevronDown className={`w-4 h-4 shrink-0 opacity-60 transition-transform duration-200 ${pagesOpen ? 'rotate-180' : ''}`} />
+                        )}
+                      </NavLink>
+                      {!collapsed && item.children && pagesOpen && (
+                        <div className="mt-1 space-y-1">
+                          {item.children.map((sub) => {
+                            const SubIcon = sub.icon;
+                            const subActive = sub.path.includes('?') ? currentFull === sub.path : location.pathname === sub.path;
+                            return (
+                              <NavLink
+                                key={sub.path}
+                                to={sub.path}
+                                onClick={() => setMobileOpen(false)}
+                                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                                  subActive
+                                    ? 'bg-[#22C55E]/10 text-[#22C55E] border-l-4 border-[#22C55E]'
+                                    : 'text-[#202124] hover:bg-[#F5F6F8]'
+                                }`}
+                              >
+                                <SubIcon className="w-4 h-4 shrink-0" />
+                                <span className="truncate">{sub.name}</span>
+                              </NavLink>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   );
                 })}
               </div>
@@ -207,7 +245,7 @@ export default function AdminLayout() {
         <div className="p-3 border-t border-[#E5E7EB] space-y-2 shrink-0">
           {!collapsed && (
             <div className="flex items-center gap-3 px-2 py-1.5">
-              <div className="w-8 h-8 rounded-full bg-[#ED1725] text-white text-xs font-bold flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#22C55E] text-white text-xs font-bold flex items-center justify-center shrink-0">
                 {initials}
               </div>
               <div className="min-w-0">
@@ -242,7 +280,7 @@ export default function AdminLayout() {
             </button>
             <div>
               <div className="text-xs text-[#667085] font-medium">
-                Admin <span className="mx-1">/</span> <span className="text-[#ED1725]">{pageTitle}</span>
+                Admin <span className="mx-1">/</span> <span className="text-[#22C55E]">{pageTitle}</span>
               </div>
               <h1 className="text-base sm:text-lg font-bold text-[#202124] leading-tight">{pageTitle}</h1>
             </div>
@@ -272,7 +310,7 @@ export default function AdminLayout() {
                 onClick={() => setProfileOpen(!profileOpen)}
                 className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg border border-[#E5E7EB] hover:bg-[#F5F6F8] transition"
               >
-                <div className="w-7 h-7 rounded-full bg-[#ED1725] text-white text-xs font-bold flex items-center justify-center">
+                <div className="w-7 h-7 rounded-full bg-[#22C55E] text-white text-xs font-bold flex items-center justify-center">
                   {initials}
                 </div>
                 <span className="hidden md:block text-sm font-medium text-[#202124]">

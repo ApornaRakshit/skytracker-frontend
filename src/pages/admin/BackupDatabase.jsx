@@ -28,7 +28,7 @@ export default function BackupDatabase() {
         </div>
         <button
           onClick={handleExport}
-          className="inline-flex items-center gap-2 bg-[#ED1725] hover:bg-[#CB1220] text-white px-4 py-2.5 rounded-lg text-sm font-medium"
+          className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white px-4 py-2.5 rounded-lg text-sm font-medium"
         >
           <Download className="w-4 h-4" /> Export JSON Backup
         </button>
@@ -38,7 +38,7 @@ export default function BackupDatabase() {
         {Object.entries(info.tables).map(([table, count]) => (
           <div key={table} className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-5 shadow-xs flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Database className="w-5 h-5 text-[#ED1725]" />
+              <Database className="w-5 h-5 text-[#22C55E]" />
               <span className="text-sm font-semibold text-[#202124]">{table}</span>
             </div>
             <span className="text-sm font-bold text-[#667085]">{count} rows</span>

@@ -49,9 +49,9 @@ const DEFAULT_STATE = {
     subheading: 'SKY TRACKER',
     tagline: 'Your Brand. Our Commitment.',
     heading_color: '#FFFFFF',
-    subheading_color: '#ED1725',
+    subheading_color: '#22C55E',
     tagline_color: '#FFFFFF',
-    accent_color: '#ED1725',
+    accent_color: '#22C55E',
     font_size: 52,
     font_weight: 800,
     text_align: 'left',
@@ -91,7 +91,7 @@ const DEFAULT_STATE = {
     visible: true,
     copyright_text: 'Sky Tracker Limited © All Rights Reserved',
     description: '',
-    background_color: '#ED1725',
+    background_color: '#22C55E',
     copyright_bg_color: '#000000',
     text_color: '#FFFFFF',
     alignment: 'center',
@@ -120,7 +120,7 @@ export default function Homepage() {
   const [editingNavId, setEditingNavId] = useState(null);
   const [aboutForm, setAboutForm] = useState({
     background_color: '#3a3a3c',
-    accent_color: '#ED1725',
+    accent_color: '#22C55E',
     leader_image: '',
     leader_first_name: 'Doza',
     leader_last_name: 'Alan',
@@ -309,7 +309,7 @@ export default function Homepage() {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center gap-2 bg-[#ED1725] hover:bg-[#CB1220] text-white px-5 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+            className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white px-5 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
             {saving ? 'Saving...' : 'Save Changes'}
@@ -368,7 +368,7 @@ export default function Homepage() {
               onClick={() => setActiveTab(sec.id)}
               className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 activeTab === sec.id
-                  ? 'bg-[#ED1725] text-white'
+                  ? 'bg-[#22C55E] text-white'
                   : 'text-[#202124] hover:bg-gray-100'
               }`}
             >
@@ -417,8 +417,8 @@ export default function Homepage() {
                     type="number"
                     min="40"
                     max="400"
-                    value={form.header.logo_width || 180}
-                    onChange={(e) => updateSection('header', 'logo_width', Number(e.target.value))}
+                    value={form.header.logo_width ?? ''}
+                    onChange={(e) => updateSection('header', 'logo_width', e.target.value === '' ? '' : Number(e.target.value))}
                     className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
                   />
                 </div>
@@ -428,8 +428,8 @@ export default function Homepage() {
                     type="number"
                     min="20"
                     max="240"
-                    value={form.header.logo_height || 60}
-                    onChange={(e) => updateSection('header', 'logo_height', Number(e.target.value))}
+                    value={form.header.logo_height ?? ''}
+                    onChange={(e) => updateSection('header', 'logo_height', e.target.value === '' ? '' : Number(e.target.value))}
                     className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
                   />
                 </div>
@@ -806,13 +806,13 @@ export default function Homepage() {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
-                      value={form.skyline.color || '#ED1725'}
+                      value={form.skyline.color || '#22C55E'}
                       onChange={(e) => updateSection('skyline', 'color', e.target.value)}
                       className="h-9 w-12 border border-[#E5E7EB] rounded cursor-pointer"
                     />
                     <input
                       type="text"
-                      value={form.skyline.color || '#ED1725'}
+                      value={form.skyline.color || '#22C55E'}
                       onChange={(e) => updateSection('skyline', 'color', e.target.value)}
                       className="flex-1 border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm"
                     />
@@ -823,13 +823,13 @@ export default function Homepage() {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
-                      value={form.skyline.bottom_bg_color || '#ED1725'}
+                      value={form.skyline.bottom_bg_color || '#22C55E'}
                       onChange={(e) => updateSection('skyline', 'bottom_bg_color', e.target.value)}
                       className="h-9 w-12 border border-[#E5E7EB] rounded cursor-pointer"
                     />
                     <input
                       type="text"
-                      value={form.skyline.bottom_bg_color || '#ED1725'}
+                      value={form.skyline.bottom_bg_color || '#22C55E'}
                       onChange={(e) => updateSection('skyline', 'bottom_bg_color', e.target.value)}
                       className="flex-1 border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm"
                     />
@@ -919,7 +919,7 @@ export default function Homepage() {
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-1.5 bg-[#ED1725] hover:bg-[#CB1220] text-white px-4 py-2 rounded-lg text-sm font-medium"
+                  className="inline-flex items-center justify-center gap-1.5 bg-[#22C55E] hover:bg-[#16A34A] text-white px-4 py-2 rounded-lg text-sm font-medium"
                 >
                   <Plus className="w-4 h-4" />
                   {editingNavId ? 'Update' : 'Add Link'}
@@ -1031,13 +1031,13 @@ export default function Homepage() {
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
-                        value={form.footer.background_color || '#ED1725'}
+                        value={form.footer.background_color || '#22C55E'}
                         onChange={(e) => updateSection('footer', 'background_color', e.target.value)}
                         className="h-9 w-12 border border-[#E5E7EB] rounded cursor-pointer"
                       />
                       <input
                         type="text"
-                        value={form.footer.background_color || '#ED1725'}
+                        value={form.footer.background_color || '#22C55E'}
                         onChange={(e) => updateSection('footer', 'background_color', e.target.value)}
                         className="flex-1 border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm"
                       />

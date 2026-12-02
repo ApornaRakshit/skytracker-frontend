@@ -109,7 +109,26 @@ export default function Clients() {
       {/* Page Labels Form */}
       <form onSubmit={handleSaveLabels} className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between gap-4">
-          <h3 className="text-sm font-semibold text-[#202124]">Clients Page Labels</h3>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold text-[#202124]">Clients Page Labels</h3>
+            <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#202124]">
+              {[
+                ['Hero / Heading', 'show_hero'],
+                ['Clients Grid', 'show_grid'],
+                ['Bottom Caption', 'show_footer']
+              ].map(([label, key]) => (
+                <label key={key} className="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={labels[key] !== false}
+                    onChange={(e) => setLabels({ ...labels, [key]: e.target.checked })}
+                    className="rounded border-gray-300"
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </div>
           {labelsSaved && <span className="text-xs font-medium text-[#16A34A]">Labels saved!</span>}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -120,7 +139,7 @@ export default function Clients() {
               value={labels.heading_prefix}
               onChange={(e) => setLabels({ ...labels, heading_prefix: e.target.value })}
               placeholder="OUR"
-              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
             />
           </div>
           <div>
@@ -130,7 +149,7 @@ export default function Clients() {
               value={labels.heading_highlight}
               onChange={(e) => setLabels({ ...labels, heading_highlight: e.target.value })}
               placeholder="CLIENTS"
-              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
             />
           </div>
           <div>
@@ -140,7 +159,7 @@ export default function Clients() {
               value={labels.breadcrumb_label}
               onChange={(e) => setLabels({ ...labels, breadcrumb_label: e.target.value })}
               placeholder="CLIENTS"
-              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
             />
           </div>
           <div>
@@ -150,7 +169,7 @@ export default function Clients() {
               value={labels.watermark}
               onChange={(e) => setLabels({ ...labels, watermark: e.target.value })}
               placeholder="CLIENTS"
-              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
             />
           </div>
           <div>
@@ -160,7 +179,7 @@ export default function Clients() {
               value={labels.portfolio_label}
               onChange={(e) => setLabels({ ...labels, portfolio_label: e.target.value })}
               placeholder="CLIENT PORTFOLIO"
-              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
             />
           </div>
           <div>
@@ -170,7 +189,7 @@ export default function Clients() {
               value={labels.trusted_label}
               onChange={(e) => setLabels({ ...labels, trusted_label: e.target.value })}
               placeholder="TRUSTED PARTNERS"
-              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+              className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
             />
           </div>
         </div>
@@ -193,7 +212,7 @@ export default function Clients() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Biman Bangladesh"
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-[#202124] text-sm outline-none"
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-[#202124] text-sm outline-none"
           />
         </div>
         <div>
@@ -203,7 +222,7 @@ export default function Clients() {
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             placeholder="e.g. Aviation"
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3.5 py-2.5 text-[#202124] text-sm outline-none"
+            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-[#202124] text-sm outline-none"
           />
         </div>
         <div>
@@ -217,7 +236,7 @@ export default function Clients() {
         <button
           type="submit"
           disabled={saving}
-          className="flex items-center justify-center gap-2 bg-[#ED1725] hover:bg-[#CB1220] text-white px-4 py-2.5 rounded-lg text-sm font-medium"
+          className="flex items-center justify-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white px-4 py-2.5 rounded-lg text-sm font-medium"
         >
           <Plus className="w-4 h-4" /> {saving ? 'Adding...' : 'Add Client'}
         </button>

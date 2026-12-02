@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Plus, Edit2, Trash2, Globe, FileText, X, ExternalLink, Save, Monitor, Tablet, Smartphone } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Plus, Edit2, Trash2, Globe, FileText, X, ExternalLink, Save, Monitor, Tablet, Smartphone, Eye, Ban, CheckCircle2 } from 'lucide-react';
 import { Puck } from '@puckeditor/core';
 import api from '../../services/api';
 import { puckConfig } from '../../components/puck/puckConfig';
@@ -13,6 +13,7 @@ const EMPTY_PUCK_DATA = {
 };
 
 export default function Pages() {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [pages, setPages] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -23,6 +24,7 @@ export default function Pages() {
   const [legacyBody, setLegacyBody] = useState('');
   const [puckData, setPuckData] = useState(EMPTY_PUCK_DATA);
   const puckDataRef = useRef(EMPTY_PUCK_DATA);
+  const [pageModes, setPageModes] = useState({});
   const [form, setForm] = useState({
     title: '',
     slug: '',
@@ -65,7 +67,44 @@ export default function Pages() {
 
   useEffect(() => {
     loadPages();
+    api
+      .get('/admin/settings')
+      .then((res) => {
+        if (res.data.settings?.page_modes) setPageModes(res.data.settings.page_modes);
+      })
+      .catch(() => {});
   }, []);
+
+  const handleModeChange = async (key, mode) => {
+    const next = { ...pageModes, [key]: mode };
+    setPageModes(next);
+    try {
+      await api.put('/admin/settings', { group: 'general', settings: { page_modes: next } });
+    } catch {
+      // ignore
+    }
+  };
+
+  const openBuiltinInPuck = (builtinPage) => {
+    const slugKey = builtinPage.slug === '/' ? 'home' : builtinPage.slug.replace(/^\//, '');
+    const existing = pages.find((p) => p.slug === slugKey);
+    if (existing) {
+      openEdit(existing);
+    } else {
+      setEditing('new');
+      setForm({
+        title: builtinPage.title,
+        slug: slugKey,
+        excerpt: '',
+        status: 'published',
+        meta_title: '',
+        meta_description: ''
+      });
+      setEditorMode('puck');
+      setPuckData(EMPTY_PUCK_DATA);
+      puckDataRef.current = EMPTY_PUCK_DATA;
+    }
+  };
 
   const openNew = () => {
     setEditing('new');
@@ -170,6 +209,13 @@ export default function Pages() {
     loadPages();
   };
 
+  useEffect(() => {
+    if (searchParams.get('create') === '1') {
+      openNew();
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams]);
+
   if (editing !== null) {
     return (
       <div className="fixed inset-0 z-50 bg-white flex flex-col">
@@ -188,7 +234,7 @@ export default function Pages() {
               placeholder="Page Title *"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#ED1725] rounded-lg px-3 py-1.5 text-[#202124] text-sm font-medium outline-none w-48 sm:w-64"
+              className="bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-1.5 text-[#202124] text-sm font-medium outline-none w-48 sm:w-64"
             />
             <div className="flex items-center bg-[#F5F6F8] border border-[#E5E7EB] rounded-lg px-2.5 py-1.5 text-xs text-[#667085]">
               <span>/</span>
@@ -208,7 +254,7 @@ export default function Pages() {
                 <button
                   type="button"
                   onClick={() => setViewport('desktop')}
-                  className={`p-1.5 rounded-md ${viewport === 'desktop' ? 'bg-white shadow-xs text-[#ED1725]' : 'text-[#667085]'}`}
+                  className={`p-1.5 rounded-md ${viewport === 'desktop' ? 'bg-white shadow-xs text-[#22C55E]' : 'text-[#667085]'}`}
                   title="Desktop Preview"
                 >
                   <Monitor className="w-4 h-4" />
@@ -216,7 +262,7 @@ export default function Pages() {
                 <button
                   type="button"
                   onClick={() => setViewport('tablet')}
-                  className={`p-1.5 rounded-md ${viewport === 'tablet' ? 'bg-white shadow-xs text-[#ED1725]' : 'text-[#667085]'}`}
+                  className={`p-1.5 rounded-md ${viewport === 'tablet' ? 'bg-white shadow-xs text-[#22C55E]' : 'text-[#667085]'}`}
                   title="Tablet Preview"
                 >
                   <Tablet className="w-4 h-4" />
@@ -224,7 +270,7 @@ export default function Pages() {
                 <button
                   type="button"
                   onClick={() => setViewport('mobile')}
-                  className={`p-1.5 rounded-md ${viewport === 'mobile' ? 'bg-white shadow-xs text-[#ED1725]' : 'text-[#667085]'}`}
+                  className={`p-1.5 rounded-md ${viewport === 'mobile' ? 'bg-white shadow-xs text-[#22C55E]' : 'text-[#667085]'}`}
                   title="Mobile Preview"
                 >
                   <Smartphone className="w-4 h-4" />
@@ -244,7 +290,7 @@ export default function Pages() {
               type="button"
               disabled={saving}
               onClick={() => handleSave('published')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#ED1725] hover:bg-[#CB1220] text-white text-xs sm:text-sm font-medium disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#22C55E] hover:bg-[#16A34A] text-white text-xs sm:text-sm font-medium disabled:opacity-50"
             >
               <Globe className="w-3.5 h-3.5" />
               {saving ? 'Saving...' : 'Publish'}
@@ -297,66 +343,131 @@ export default function Pages() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#202124]">Pages Manager</h2>
-          <p className="text-sm text-[#667085] mt-1">Create, edit, publish, and manage website pages visually.</p>
+          <h2 className="text-2xl font-bold text-[#202124]">Page Management</h2>
+          <p className="text-sm text-[#667085] mt-1">Create, edit, publish, and manage all website pages.</p>
         </div>
         <button
           onClick={openNew}
-          className="inline-flex items-center gap-2 bg-[#ED1725] hover:bg-[#CB1220] text-white px-4 py-2.5 rounded-lg text-sm font-medium"
+          className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white px-4 py-2.5 rounded-lg text-sm font-medium"
         >
-          <Plus className="w-4 h-4" /> New Page
+          <Plus className="w-4 h-4" /> Create New Page
         </button>
       </div>
 
-      <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl shadow-xs overflow-hidden">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl shadow-xs overflow-x-auto">
         {loading ? (
           <div className="p-6 text-[#667085] text-sm">Loading pages...</div>
-        ) : pages.length === 0 ? (
-          <div className="p-8 text-center text-[#667085] text-sm">No pages yet. Click "New Page" to create one.</div>
         ) : (
-          <div className="divide-y divide-[#E5E7EB]">
-            {pages.map((p) => (
-              <div key={p.id} className="flex items-center justify-between p-4 hover:bg-[#F5F6F8]/60 transition">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#ED1725]/10 text-[#ED1725] flex items-center justify-center">
-                    <FileText className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-[#202124]">{p.title}</div>
-                    <div className="text-xs text-[#667085]">/{p.slug}</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => toggleStatus(p)}
-                    className={`inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border ${
-                      p.status === 'published'
-                        ? 'border-green-200 bg-green-50 text-[#16A34A]'
-                        : 'border-amber-200 bg-amber-50 text-[#D97706]'
-                    }`}
-                  >
-                    <Globe className="w-3 h-3" />
-                    {p.status}
-                  </button>
-                  <a
-                    href={`/${p.slug === 'home' ? '' : p.slug}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[#667085] hover:text-[#ED1725] p-1.5"
-                    title="View Live Page"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                  <button onClick={() => openEdit(p)} className="text-[#667085] hover:text-[#202124] p-1.5" title="Edit in Visual Builder">
-                    <Edit2 className="w-4 h-4" />
-                  </button>
-                  <button onClick={() => handleDelete(p.id)} className="text-[#DC2626] hover:bg-red-50 rounded p-1.5" title="Delete Page">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold text-[#667085] uppercase tracking-wider">
+                <th className="py-3.5 px-5">Page Title</th>
+                <th className="py-3.5 px-4">Slug / URL</th>
+                <th className="py-3.5 px-4">Type</th>
+                <th className="py-3.5 px-4">Status</th>
+                <th className="py-3.5 px-4">Last Updated</th>
+                <th className="py-3.5 px-5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E5E7EB] text-sm">
+              {[
+                { id: 'builtin-home', modeKey: 'home', title: 'Home Page', slug: '/', type: 'Home', status: 'published', adminPath: '/admin/homepage', builtin: true },
+                { id: 'builtin-about', modeKey: 'about', title: 'About Us', slug: '/about', type: 'About', status: 'published', adminPath: '/admin/about', builtin: true },
+                { id: 'builtin-clients', modeKey: 'clients', title: 'Clients', slug: '/clients', type: 'Clients', status: 'published', adminPath: '/admin/clients', builtin: true },
+                { id: 'builtin-contact', modeKey: 'contact', title: 'Contact Us', slug: '/contact', type: 'Contact', status: 'published', adminPath: '/admin/settings?tab=contact', builtin: true },
+                ...pages.map((p) => ({
+                  ...p,
+                  slug: `/${p.slug}`,
+                  type: 'Custom',
+                  builtin: false
+                }))
+              ].map((p) => (
+                <tr key={p.id} className="hover:bg-[#F5F6F8]/60 transition">
+                  <td className="py-3.5 px-5 font-medium text-[#202124]">{p.title}</td>
+                  <td className="py-3.5 px-4 text-[#667085]">{p.slug}</td>
+                  <td className="py-3.5 px-4 text-[#667085]">
+                    {p.builtin ? (
+                      <select
+                        value={pageModes[p.modeKey] || 'builtin'}
+                        onChange={(e) => handleModeChange(p.modeKey, e.target.value)}
+                        className="text-xs border border-[#E5E7EB] rounded-lg px-2 py-1 bg-white text-[#202124] outline-none focus:border-[#22C55E]"
+                      >
+                        <option value="builtin">Built-in ({p.type})</option>
+                        <option value="puck">Custom (Puck)</option>
+                      </select>
+                    ) : (
+                      p.type
+                    )}
+                  </td>
+                  <td className="py-3.5 px-4">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        p.status === 'published'
+                          ? 'bg-green-50 text-[#16A34A] border border-green-200'
+                          : 'bg-amber-50 text-[#D97706] border border-amber-200'
+                      }`}
+                    >
+                      {p.status}
+                    </span>
+                  </td>
+                  <td className="py-3.5 px-4 text-[#667085] text-xs">
+                    {p.updated_at ? new Date(p.updated_at).toLocaleDateString() : '—'}
+                  </td>
+                  <td className="py-3.5 px-5">
+                    <div className="flex items-center justify-end gap-2">
+                      {p.builtin && (
+                        <button
+                          onClick={() => openBuiltinInPuck(p)}
+                          className="inline-flex items-center gap-1 text-xs font-medium bg-[#22C55E]/10 hover:bg-[#22C55E]/20 text-[#16A34A] px-2.5 py-1 rounded-lg"
+                          title="Add / Edit Sections in Puck Builder"
+                        >
+                          <Plus className="w-3.5 h-3.5" /> Add Section (Puck)
+                        </button>
+                      )}
+                      <button
+                        onClick={() => (p.builtin ? navigate(p.adminPath) : openEdit(p))}
+                        className="text-[#2563EB] hover:bg-blue-50 rounded p-1.5"
+                        title="Edit Page"
+                      >
+                        <Edit2 className="w-4 h-4" />
+                      </button>
+                      <a
+                        href={p.slug}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#667085] hover:bg-gray-100 rounded p-1.5"
+                        title="Preview Live Page"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </a>
+                      {!p.builtin && (
+                        <>
+                          <button
+                            onClick={() => toggleStatus(p)}
+                            className={`rounded p-1.5 ${
+                              p.status === 'published'
+                                ? 'text-[#D97706] hover:bg-amber-50'
+                                : 'text-[#16A34A] hover:bg-green-50'
+                            }`}
+                            title={p.status === 'published' ? 'Unpublish' : 'Publish'}
+                          >
+                            {p.status === 'published' ? <Ban className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
+                          </button>
+                          <button
+                            onClick={() => handleDelete(p.id)}
+                            className="text-[#DC2626] hover:bg-red-50 rounded p-1.5"
+                            title="Delete Page"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
       </div>
     </div>
