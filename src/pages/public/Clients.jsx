@@ -68,7 +68,7 @@ export default function Clients() {
         {clientsSettings.show_footer !== false && (
         <div className="clients-caption">
           <span>
-            {(general.company_name || 'SKY TRACKER BD').toUpperCase()} —{' '}
+            {(general.company_name || 'AI Workspace Center').toUpperCase()} —{' '}
             {clientsSettings.portfolio_label || 'CLIENT PORTFOLIO'}
           </span>
           <span>{clientsSettings.trusted_label || 'TRUSTED PARTNERS'}</span>

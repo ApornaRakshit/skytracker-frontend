@@ -100,7 +100,7 @@ export default function Dashboard() {
             Welcome back, {admin?.name || 'Admin'}
           </h2>
           <p className="text-sm text-[#667085] mt-1">
-            Manage your Sky Tracker BD website content, clients, and customer messages.
+            Manage your AI Workspace Center website content, clients, and customer messages.
           </p>
         </div>
         <div className="flex items-center gap-3">

@@ -5,6 +5,7 @@ import { Puck } from '@puckeditor/core';
 import api from '../../services/api';
 import { puckConfig } from '../../components/puck/puckConfig';
 import TiptapEditor from '../../components/TiptapEditor';
+import { useSite } from '../../context/SiteContext';
 
 const EMPTY_PUCK_DATA = {
   root: { props: {} },
@@ -13,6 +14,7 @@ const EMPTY_PUCK_DATA = {
 };
 
 export default function Pages() {
+  const { navigation, refreshSite } = useSite();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [pages, setPages] = useState([]);
@@ -370,18 +372,30 @@ export default function Pages() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E7EB] text-sm">
-              {[
-                { id: 'builtin-home', modeKey: 'home', title: 'Home Page', slug: '/', type: 'Home', status: 'published', adminPath: '/admin/homepage', builtin: true },
-                { id: 'builtin-about', modeKey: 'about', title: 'About Us', slug: '/about', type: 'About', status: 'published', adminPath: '/admin/about', builtin: true },
-                { id: 'builtin-clients', modeKey: 'clients', title: 'Clients', slug: '/clients', type: 'Clients', status: 'published', adminPath: '/admin/clients', builtin: true },
-                { id: 'builtin-contact', modeKey: 'contact', title: 'Contact Us', slug: '/contact', type: 'Contact', status: 'published', adminPath: '/admin/settings?tab=contact', builtin: true },
-                ...pages.map((p) => ({
-                  ...p,
-                  slug: `/${p.slug}`,
-                  type: 'Custom',
-                  builtin: false
-                }))
-              ].map((p) => (
+              {(() => {
+                const findNav = (keywords, fallbackLabel, fallbackUrl) => {
+                  const found = (navigation || []).find((n) =>
+                    keywords.some((k) => (n.label || '').toLowerCase().includes(k))
+                  );
+                  return { title: found?.label || fallbackLabel, slug: found?.url || fallbackUrl };
+                };
+                const homeNav = findNav(['home'], 'Home Page', '/');
+                const aboutNav = findNav(['about'], 'About Us', '/about');
+                const clientsNav = findNav(['client', 'partner'], 'Clients', '/clients');
+                const contactNav = findNav(['contact'], 'Contact Us', '/contact');
+                return [
+                  { id: 'builtin-home', modeKey: 'home', ...homeNav, type: 'Home', status: 'published', adminPath: '/admin/homepage', builtin: true },
+                  { id: 'builtin-about', modeKey: 'about', ...aboutNav, type: 'About', status: 'published', adminPath: '/admin/about', builtin: true },
+                  { id: 'builtin-clients', modeKey: 'clients', ...clientsNav, type: 'Clients', status: 'published', adminPath: '/admin/clients', builtin: true },
+                  { id: 'builtin-contact', modeKey: 'contact', ...contactNav, type: 'Contact', status: 'published', adminPath: '/admin/settings?tab=contact', builtin: true },
+                  ...pages.map((p) => ({
+                    ...p,
+                    slug: `/${p.slug}`,
+                    type: 'Custom',
+                    builtin: false
+                  }))
+                ];
+              })().map((p) => (
                 <tr key={p.id} className="hover:bg-[#F5F6F8]/60 transition">
                   <td className="py-3.5 px-5 font-medium text-[#202124]">{p.title}</td>
                   <td className="py-3.5 px-4 text-[#667085]">{p.slug}</td>

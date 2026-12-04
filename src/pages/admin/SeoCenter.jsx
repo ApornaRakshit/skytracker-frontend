@@ -18,9 +18,9 @@ import api, { resolveMediaUrl } from '../../services/api';
 const DEFAULT_ROBOTS = `User-agent: *\nAllow: /\nDisallow: /admin/\n`;
 
 const DEFAULT_GLOBAL = {
-  site_name: 'Sky Tracker BD',
+  site_name: 'AI Workspace Center',
   site_url: 'https://aiworkspace.center',
-  organization_name: 'Sky Tracker BD',
+  organization_name: 'AI Workspace Center',
   organization_logo: '',
   google_verification: '',
   bing_verification: '',

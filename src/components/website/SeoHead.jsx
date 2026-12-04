@@ -42,10 +42,10 @@ export default function SeoHead() {
     const social = settings.social || {};
 
     const pageMeta = seoPages[pathname] || {};
-    const siteName = seoGlobal.site_name || general.company_name || 'Sky Tracker BD';
+    const siteName = seoGlobal.site_name || general.company_name || 'AI Workspace Center';
     const siteUrl = (seoGlobal.site_url || window.location.origin).replace(/\/$/, '');
 
-    const title = pageMeta.title || general.seo_title || siteName;
+    const title = pageMeta.title || seoGlobal.site_name || general.seo_title || siteName;
     const description = pageMeta.description || general.seo_description || '';
     const keywords = pageMeta.keywords || '';
     const canonical = pageMeta.canonical || `${siteUrl}${pathname}`;

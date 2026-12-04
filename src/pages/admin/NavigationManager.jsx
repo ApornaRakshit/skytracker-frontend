@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Trash2, Compass, Edit2, ArrowUp, ArrowDown, X, CornerDownRight, FileText, Save } from 'lucide-react';
 import api from '../../services/api';
+import { useSite } from '../../context/SiteContext';
 
 const EMPTY_FORM = {
   parent_id: '',
@@ -13,10 +14,14 @@ const EMPTY_FORM = {
 };
 
 export default function NavigationManager() {
+  const { refreshSite } = useSite();
   const navigate = useNavigate();
   const [items, setItems] = useState([]);
+  const [pages, setPages] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
+  const [formError, setFormError] = useState('');
+  const urlInputRef = useRef(null);
   const [pageModal, setPageModal] = useState(null);
   const [savingPage, setSavingPage] = useState(false);
 
@@ -24,6 +29,44 @@ export default function NavigationManager() {
     const slug = (item.url || '').replace(/^\/+/, '');
     if (!slug) return;
     navigate(`/admin/pages?slug=${encodeURIComponent(slug)}&title=${encodeURIComponent(item.label || '')}`);
+  };
+
+  useEffect(() => {
+    api.get('/admin/pages').then((res) => setPages(res.data.pages || [])).catch(() => {});
+  }, []);
+
+  const renderPageAction = (navItem) => {
+    if (!navItem.url || !navItem.url.startsWith('/')) return null;
+    const cleanSlug = navItem.url.replace(/^\/+/, '').toLowerCase();
+    const label = (navItem.label || '').toLowerCase();
+
+    let builtinPath = null;
+    if (navItem.url === '/' || label.includes('home')) builtinPath = '/admin/homepage';
+    else if (label.includes('about')) builtinPath = '/admin/about';
+    else if (label.includes('client') || label.includes('partner')) builtinPath = '/admin/clients';
+    else if (label.includes('contact')) builtinPath = '/admin/settings?tab=contact';
+
+    const existingPage = pages.find((p) => (p.slug || '').toLowerCase() === cleanSlug);
+    const exists = Boolean(builtinPath || existingPage);
+
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          if (builtinPath) navigate(builtinPath);
+          else openSubmenuPageEditor(navItem);
+        }}
+        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium transition ${
+          exists
+            ? 'bg-[#22C55E]/10 text-[#16A34A] hover:bg-[#22C55E]/20'
+            : 'bg-blue-50 text-[#2563EB] hover:bg-blue-100'
+        }`}
+        title={exists ? 'Edit Page' : 'Create Page'}
+      >
+        {exists ? <FileText className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+        {exists ? 'Edit Page' : 'Create Page'}
+      </button>
+    );
   };
 
   const handleSaveSubmenuPage = async (e) => {
@@ -62,19 +105,40 @@ export default function NavigationManager() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setFormError('');
     if (!form.label.trim() || !form.url.trim()) return;
+
+    const cleanUrl = form.url.trim().toLowerCase();
+    const dup = items.find((it) => (it.url || '').trim().toLowerCase() === cleanUrl && it.id !== editingId);
+    if (dup) {
+      const parent = dup.parent_id ? items.find((p) => p.id === dup.parent_id) : null;
+      const locationName = parent ? `${parent.label} > ${dup.label}` : dup.label;
+      const msg = `This URL (${form.url.trim()}) already exists under "${locationName}". Please enter a different URL.`;
+      setFormError(msg);
+      if (urlInputRef.current) {
+        urlInputRef.current.setCustomValidity(msg);
+        urlInputRef.current.reportValidity();
+      }
+      return;
+    }
+
     const payload = {
       ...form,
       parent_id: form.parent_id ? Number(form.parent_id) : null
     };
-    if (editingId) {
-      await api.put(`/admin/navigation/${editingId}`, payload);
-      setEditingId(null);
-    } else {
-      await api.post('/admin/navigation', { ...payload, sort_order: items.length });
+    try {
+      if (editingId) {
+        await api.put(`/admin/navigation/${editingId}`, payload);
+        setEditingId(null);
+      } else {
+        await api.post('/admin/navigation', { ...payload, sort_order: items.length });
+      }
+      setForm(EMPTY_FORM);
+      await load();
+      refreshSite?.();
+    } catch (err) {
+      setFormError(err.response?.data?.message || 'Failed to save navigation item.');
     }
-    setForm(EMPTY_FORM);
-    load();
   };
 
   const handleEdit = (item) => {
@@ -159,12 +223,19 @@ export default function NavigationManager() {
         <div>
           <label className="block text-sm font-medium text-[#202124] mb-1.5">URL *</label>
           <input
+            ref={urlInputRef}
             type="text"
             required
             value={form.url}
-            onChange={(e) => setForm({ ...form, url: e.target.value })}
+            onChange={(e) => {
+              setForm({ ...form, url: e.target.value });
+              e.target.setCustomValidity('');
+              if (formError) setFormError('');
+            }}
             placeholder="/about or https://..."
-            className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
+            className={`w-full bg-[#FFFFFF] border rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none ${
+              formError ? 'border-[#DC2626] focus:border-[#DC2626]' : 'border-[#E5E7EB] focus:border-[#22C55E]'
+            }`}
           />
         </div>
 
@@ -213,22 +284,28 @@ export default function NavigationManager() {
         </div>
       </form>
 
-      <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl divide-y divide-[#E5E7EB]">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl divide-y divide-[#E5E7EB] overflow-hidden">
+        <div className="px-6 py-3 bg-[#F9FAFB] grid grid-cols-12 items-center text-xs font-semibold text-[#667085] uppercase tracking-wider">
+          <span className="col-span-5">Page Title</span>
+          <span className="col-span-4 text-left">Slug / URL</span>
+          <span className="col-span-3 text-right">Actions</span>
+        </div>
         {topLevel.map((item, idx) => {
           const children = items.filter((c) => c.parent_id === item.id);
           return (
             <div key={item.id}>
-              <div className="px-6 py-4 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="px-6 py-4 grid grid-cols-12 items-center gap-4">
+                <div className="col-span-5 flex items-center gap-3 min-w-0">
                   <Compass className="w-4 h-4 text-[#22C55E] shrink-0" />
                   <div className="min-w-0">
                     <div className="font-medium text-[#202124] text-sm truncate">{item.label}</div>
                     <div className="text-xs text-[#667085] truncate">
-                      {item.url} • {item.menu_location} • {item.target}
+                      {item.menu_location} • {item.target}
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="col-span-4 text-sm text-[#667085] truncate">{item.url}</div>
+                <div className="col-span-3 flex items-center justify-end gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => handleMove(topLevel, idx, -1)}
@@ -247,17 +324,7 @@ export default function NavigationManager() {
                   >
                     <ArrowDown className="w-4 h-4" />
                   </button>
-                  {item.url?.startsWith('/') && item.url !== '/' && (
-                    <button
-                      type="button"
-                      onClick={() => openSubmenuPageEditor(item)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#22C55E]/10 text-[#16A34A] hover:bg-[#22C55E]/20 transition"
-                      title="Edit Page Content"
-                    >
-                      <FileText className="w-3.5 h-3.5" />
-                      Edit Page
-                    </button>
-                  )}
+                  {renderPageAction(item)}
                   <button
                     type="button"
                     onClick={() => handleEdit(item)}
@@ -280,18 +347,19 @@ export default function NavigationManager() {
               {children.map((sub, sIdx) => (
                 <div
                   key={sub.id}
-                  className="pl-12 pr-6 py-3 bg-gray-50/70 border-t border-[#E5E7EB] flex items-center justify-between gap-4"
+                  className="pl-12 pr-6 py-3 bg-gray-50/70 border-t border-[#E5E7EB] grid grid-cols-12 items-center gap-4"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="col-span-5 flex items-center gap-2.5 min-w-0">
                     <CornerDownRight className="w-4 h-4 text-gray-400 shrink-0" />
                     <div className="min-w-0">
                       <div className="font-medium text-[#202124] text-sm truncate">{sub.label}</div>
                       <div className="text-xs text-[#667085] truncate">
-                        {sub.url} • submenu • {sub.target}
+                        submenu • {sub.target}
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="col-span-4 text-sm text-[#667085] truncate">{sub.url}</div>
+                  <div className="col-span-3 flex items-center justify-end gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => handleMove(children, sIdx, -1)}
@@ -310,17 +378,7 @@ export default function NavigationManager() {
                     >
                       <ArrowDown className="w-4 h-4" />
                     </button>
-                    {sub.url?.startsWith('/') && (
-                      <button
-                        type="button"
-                        onClick={() => openSubmenuPageEditor(sub)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#22C55E]/10 text-[#16A34A] hover:bg-[#22C55E]/20 transition"
-                        title="Edit Submenu Page Content"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        Edit Page
-                      </button>
-                    )}
+                    {renderPageAction(sub)}
                     <button
                       type="button"
                       onClick={() => handleEdit(sub)}

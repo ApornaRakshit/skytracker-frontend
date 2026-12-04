@@ -6,7 +6,7 @@ import WhatWeDo from '../../components/about/WhatWeDo';
 
 const DEFAULT_ABOUT = {
   general: {
-    seo_title: 'About Us | Sky Tracker BD',
+    seo_title: 'About Us | AI Workspace Center',
     background_color: '#000000',
     content_width: '1200px',
     section_spacing: 64

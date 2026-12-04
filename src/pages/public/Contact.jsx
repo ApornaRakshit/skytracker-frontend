@@ -29,7 +29,7 @@ export default function Contact() {
     },
     {
       title: 'Partnership Opportunities',
-      desc: 'Collaborate with Sky Tracker BD on regional and global initiatives.'
+      desc: 'Collaborate with AI Workspace Center on regional and global initiatives.'
     },
     {
       title: 'Project Discussions',
@@ -110,7 +110,7 @@ export default function Contact() {
           </h2>
           <p className="text-sm sm:text-base text-[#AAAAAA] max-w-2xl leading-relaxed">
             {contactPage.hero_description ||
-              `Reach out to ${general.company_name || 'Sky Tracker BD'} for inquiries, partnerships, or project discussions. Our team is ready to assist you.`}
+              `Reach out to ${general.company_name || 'AI Workspace Center'} for inquiries, partnerships, or project discussions. Our team is ready to assist you.`}
           </p>
         </div>
         )}

@@ -285,7 +285,7 @@ export default function Homepage() {
         <div>
           <h2 className="text-2xl font-bold text-[#202124]">Homepage Manager</h2>
           <p className="text-sm text-[#667085] mt-1">
-            Manage every section of the Sky Tracker BD public homepage.
+            Manage every section of the AI Workspace Center public homepage.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">

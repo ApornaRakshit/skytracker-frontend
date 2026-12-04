@@ -36,6 +36,9 @@ function AppRoutes() {
     .filter((item) => item.url && item.url.startsWith("/") && item.url !== "/")
     .map((item) => {
       const label = (item.label || "").toLowerCase();
+      if (label.includes("home")) {
+        return <Route key={`nav-home-${item.id}`} path={item.url} element={pageModes.home === "puck" ? <DynamicPage /> : <Home />} />;
+      }
       if (label.includes("client") || label.includes("partner")) {
         return <Route key={`nav-client-${item.id}`} path={item.url} element={<Clients />} />;
       }

@@ -4,13 +4,13 @@ import { Save, CheckCircle2 } from 'lucide-react';
 import api from '../../services/api';
 
 const DEFAULT_GENERAL = {
-  company_name: 'Sky Tracker BD',
+  company_name: 'AI Workspace Center',
   email: '',
   phone: '',
   address: '',
   business_hours: 'Sunday – Thursday, 9:00 AM – 6:00 PM',
   webmail_url: '',
-  seo_title: 'Sky Tracker BD',
+  seo_title: 'AI Workspace Center',
   seo_description: '',
   enable_logs_delete: false
 };
@@ -30,7 +30,7 @@ const DEFAULT_MAIL = {
   smtp_encryption: 'ssl',
   smtp_user: '',
   smtp_pass: '',
-  from_name: 'Sky Tracker BD',
+  from_name: 'AI Workspace Center',
   from_email: '',
   receiver_email: ''
 };
@@ -56,7 +56,7 @@ const DEFAULT_CONTACT_PAGE = {
   hero_title: "LET'S TALK",
   hero_subtitle: "LET'S CREATE SOMETHING GREAT.",
   hero_description:
-    'Reach out to Sky Tracker BD for inquiries, partnerships, or project discussions. Our team is ready to assist you.',
+    'Reach out to AI Workspace Center for inquiries, partnerships, or project discussions. Our team is ready to assist you.',
   cards: [
     {
       title: 'Business Inquiries',
@@ -64,7 +64,7 @@ const DEFAULT_CONTACT_PAGE = {
     },
     {
       title: 'Partnership Opportunities',
-      desc: 'Collaborate with Sky Tracker BD on regional and global initiatives.'
+      desc: 'Collaborate with AI Workspace Center on regional and global initiatives.'
     },
     {
       title: 'Project Discussions',
@@ -453,7 +453,7 @@ export default function Settings() {
                   type="text"
                   value={mail.from_name || ''}
                   onChange={(e) => setMail({ ...mail, from_name: e.target.value })}
-                  placeholder="Sky Tracker BD"
+                  placeholder="AI Workspace Center"
                   className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
               </div>
