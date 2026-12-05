@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Image as ImageIcon, Upload, X, Check } from 'lucide-react';
 import api from '../../services/api';
+import { getMediaUrl } from '../../utils/mediaUrl';
 
 export default function MediaPickerField({ value, onChange, label = 'Image' }) {
   const [open, setOpen] = useState(false);
@@ -55,7 +56,7 @@ export default function MediaPickerField({ value, onChange, label = 'Image' }) {
           className="w-full min-w-0 px-2.5 py-1.5 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
         />
         <label
-          className="cursor-pointer px-2 py-1.5 text-xs font-medium bg-[#0b57d0] hover:bg-[#0842a5] text-white rounded-md shrink-0 flex items-center gap-1"
+          className="cursor-pointer px-2 py-1.5 text-xs font-medium bg-[#22C55E] hover:bg-[#16A34A] text-white rounded-md shrink-0 flex items-center gap-1"
           title="Upload image from your computer"
         >
           <Upload className="w-3.5 h-3.5" />
@@ -75,7 +76,7 @@ export default function MediaPickerField({ value, onChange, label = 'Image' }) {
 
       {value && (
         <div className="relative w-full h-24 rounded-md overflow-hidden border border-gray-200 bg-gray-50">
-          <img src={value} alt="Preview" className="w-full h-full object-cover" />
+          <img src={getMediaUrl(value)} alt="Preview" className="w-full h-full object-contain" />
           <button
             type="button"
             onClick={() => onChange('')}
@@ -93,7 +94,7 @@ export default function MediaPickerField({ value, onChange, label = 'Image' }) {
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
               <h3 className="text-sm font-semibold text-gray-900">Media Library</h3>
               <div className="flex items-center gap-2">
-                <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0b57d0] hover:bg-[#0842a5] text-white text-xs font-medium rounded-lg">
+                <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#22C55E] hover:bg-[#16A34A] text-white text-xs font-medium rounded-lg">
                   <Upload className="w-3.5 h-3.5" />
                   {uploading ? 'Uploading...' : 'Upload Image'}
                   <input type="file" accept="image/*" onChange={handleUpload} className="hidden" disabled={uploading} />
@@ -128,16 +129,16 @@ export default function MediaPickerField({ value, onChange, label = 'Image' }) {
                           setOpen(false);
                         }}
                         className={`group relative aspect-square rounded-lg overflow-hidden border-2 text-left transition ${
-                          selected ? 'border-blue-600 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-400'
+                          selected ? 'border-[#22C55E] ring-2 ring-green-200' : 'border-gray-200 hover:border-[#22C55E]'
                         }`}
                       >
                         <img
-                          src={item.file_path}
+                          src={getMediaUrl(item.file_path)}
                           alt={item.alt_text || item.original_name}
                           className="w-full h-full object-cover"
                         />
                         {selected && (
-                          <div className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center">
+                          <div className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#22C55E] text-white flex items-center justify-center">
                             <Check className="w-3 h-3" />
                           </div>
                         )}

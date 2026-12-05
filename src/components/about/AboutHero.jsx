@@ -4,7 +4,7 @@ export default function AboutHero({ hero }) {
   if (!hero || hero.visible === false) return null;
 
   const bgImage = hero.background_image || '/assets/about-defaults/about-hero.png';
-  const accent = hero.accent_color || '#ED1725';
+  const accent = hero.accent_color || '#22C55E';
   const overlayOpacity =
     hero.overlay_opacity !== undefined && hero.overlay_opacity !== null
       ? Number(hero.overlay_opacity)

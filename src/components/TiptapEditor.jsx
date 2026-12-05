@@ -80,7 +80,7 @@ export default function TiptapEditor({ value, onChange, placeholder = 'Write con
 
   const btnClass = (active) =>
     `p-1.5 rounded text-xs font-medium transition ${
-      active ? 'bg-[#ED1725] text-white' : 'text-gray-700 hover:bg-gray-200'
+      active ? 'bg-[#22C55E] text-white' : 'text-gray-700 hover:bg-gray-200'
     }`;
 
   return (

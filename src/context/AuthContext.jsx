@@ -6,7 +6,7 @@ import {
     useState
   } from 'react';
   
-  import api from '../services/api';
+  import api, { clearAuthToken, setAuthToken } from '../services/api';
   
   const AuthContext = createContext(null);
   
@@ -27,6 +27,7 @@ import {
           }
   
         } catch {
+          clearAuthToken();
           if (active) {
             setAdmin(null);
           }
@@ -46,12 +47,15 @@ import {
     }, []);
   
     // Login
-    const login = async (email, password) => {
+    const login = async (email, password, rememberMe = true) => {
       const response = await api.post('/auth/login', {
         email,
         password
       });
   
+      if (response.data?.token) {
+        setAuthToken(response.data.token, rememberMe);
+      }
       setAdmin(response.data.admin);
   
       return response.data;
@@ -63,6 +67,7 @@ import {
         await api.post('/auth/logout');
   
       } finally {
+        clearAuthToken();
         setAdmin(null);
       }
     };

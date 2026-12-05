@@ -11,7 +11,7 @@ function SiteFooter({ overrideFooter, overrideSkyline }) {
     return null;
   }
 
-  const navBgColor = footer.background_color || '#ED1725';
+  const navBgColor = footer.background_color || '#22C55E';
   const copyrightBgColor = footer.copyright_bg_color || '#000000';
   const textColor = footer.text_color || '#FFFFFF';
   const skylineImg = skyline.image_url || '/assets/homepage-defaults/footer-skyline.png';

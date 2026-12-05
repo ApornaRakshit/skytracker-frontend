@@ -10,7 +10,7 @@ function Skyline({ overrideSkyline }) {
   }
 
   const height = Number(skyline.height) || 160;
-  const color = skyline.color || '#ED1725';
+  const color = skyline.color || '#22C55E';
   const position = skyline.position || 'bottom';
 
   return (

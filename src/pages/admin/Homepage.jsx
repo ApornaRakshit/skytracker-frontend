@@ -29,6 +29,36 @@ const SECTIONS = [
   { id: 'about', label: 'About Us Settings' }
 ];
 
+function SpacingGrid({ label, values, onChange }) {
+  const sides = [
+    { key: 'top', label: 'Top' },
+    { key: 'right', label: 'Right' },
+    { key: 'bottom', label: 'Bottom' },
+    { key: 'left', label: 'Left' }
+  ];
+
+  return (
+    <div>
+      <label className="block text-xs font-medium text-[#475467] mb-1.5">{label} (px)</label>
+      <div className="grid grid-cols-4 gap-2">
+        {sides.map((side) => (
+          <div key={side.key}>
+            <span className="block text-[11px] text-[#667085] mb-0.5">{side.label}</span>
+            <input
+              type="number"
+              value={values[side.key] ?? 0}
+              onChange={(e) =>
+                onChange(side.key, e.target.value === '' ? 0 : Number(e.target.value))
+              }
+              className="w-full border border-[#E5E7EB] rounded-lg px-2.5 py-1.5 text-sm"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const DEFAULT_STATE = {
   header: {
     visible: true,
@@ -55,6 +85,7 @@ const DEFAULT_STATE = {
     font_size: 52,
     font_weight: 800,
     text_align: 'left',
+    desktop_text_align: 'left',
     left_offset: '5%',
     vertical_align: 'center',
     show_heading: true,
@@ -67,7 +98,37 @@ const DEFAULT_STATE = {
     overlay_color: '#000000',
     overlay_opacity: 0.25,
     height: '72vh',
-    background_visible: true
+    background_visible: true,
+    right_image: '',
+    right_image_max_width: 680,
+    right_image_max_height: 500,
+    right_image_align_x: 'center',
+    right_image_align_y: 'bottom',
+    right_image_padding_top: 0,
+    right_image_padding_right: 0,
+    right_image_padding_bottom: 0,
+    right_image_padding_left: 0,
+    right_image_margin_top: 36,
+    right_image_margin_right: 0,
+    right_image_margin_bottom: 0,
+    right_image_margin_left: 0,
+    mobile_image_position: 'after_text_before_buttons',
+    mobile_text_align: 'left',
+    mobile_right_image_max_width: 360,
+    mobile_right_image_max_height: 260,
+    mobile_right_image_align_x: 'center',
+    mobile_right_image_padding_top: 0,
+    mobile_right_image_padding_right: 0,
+    mobile_right_image_padding_bottom: 0,
+    mobile_right_image_padding_left: 0,
+    mobile_right_image_margin_top: 8,
+    mobile_right_image_margin_right: 0,
+    mobile_right_image_margin_bottom: 8,
+    mobile_right_image_margin_left: 0,
+    mobile_background_image: '',
+    mobile_background_position_x: 'center',
+    mobile_background_position_y: 'center',
+    mobile_background_size: 'cover'
   },
   social: {
     facebook: 'https://facebook.com',
@@ -106,6 +167,7 @@ export default function Homepage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  const [previewDevice, setPreviewDevice] = useState('desktop');
   const [status, setStatus] = useState({ type: '', message: '' });
 
   // Navigation state
@@ -337,22 +399,52 @@ export default function Homepage() {
       {/* Live Preview Panel */}
       {showPreview && (
         <div className="border border-[#E5E7EB] rounded-xl overflow-hidden bg-black">
-          <div className="bg-[#171717] text-white text-xs px-4 py-2 flex items-center justify-between border-b border-[#333]">
+          <div className="bg-[#171717] text-white text-xs px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#333]">
             <span>Live Homepage Preview (unsaved changes included)</span>
-            <button
-              type="button"
-              onClick={() => setShowPreview(false)}
-              className="text-gray-300 hover:text-white"
-            >
-              Close
-            </button>
+            <div className="flex items-center gap-2">
+              <div className="inline-flex rounded-md border border-[#333] overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setPreviewDevice('desktop')}
+                  className={`px-2.5 py-1 text-xs ${
+                    previewDevice === 'desktop' ? 'bg-[#22C55E] text-black font-semibold' : 'text-gray-300 hover:bg-white/10'
+                  }`}
+                >
+                  Desktop
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewDevice('mobile')}
+                  className={`px-2.5 py-1 text-xs ${
+                    previewDevice === 'mobile' ? 'bg-[#22C55E] text-black font-semibold' : 'text-gray-300 hover:bg-white/10'
+                  }`}
+                >
+                  Mobile
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPreview(false)}
+                className="text-gray-300 hover:text-white px-2"
+              >
+                Close
+              </button>
+            </div>
           </div>
-          <div className="public-layout" style={{ minHeight: '460px' }}>
-            <SiteHeader overrideHeader={form.header} overrideSocial={form.social} />
-            <main>
-              <Home overrideHero={form.hero} />
-            </main>
-            <SiteFooter overrideFooter={form.footer} overrideSkyline={form.skyline} />
+          <div className={previewDevice === 'mobile' ? 'py-4 bg-[#0b0f17] flex justify-center' : ''}>
+            <div
+              className="public-layout border border-white/10"
+              style={{
+                minHeight: '460px',
+                width: previewDevice === 'mobile' ? '390px' : '100%'
+              }}
+            >
+              <SiteHeader overrideHeader={form.header} overrideSocial={form.social} />
+              <main>
+                <Home overrideHero={form.hero} forceMobile={previewDevice === 'mobile'} />
+              </main>
+              <SiteFooter overrideFooter={form.footer} overrideSkyline={form.skyline} />
+            </div>
           </div>
         </div>
       )}
@@ -600,12 +692,198 @@ export default function Homepage() {
                     />
                   )}
                 </div>
+
+                {/* Desktop Right Image Size, Position & Spacing */}
+                <div className="border border-[#E5E7EB] rounded-xl p-4 bg-[#F9FAFB] space-y-4">
+                  <div>
+                    <h4 className="text-sm font-semibold text-[#202124]">
+                      Right Image — Desktop Size, Position & Spacing
+                    </h4>
+                    <p className="text-xs text-[#667085] mt-0.5">
+                      Control desktop image dimensions, alignment, padding, and margin without editing code.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Max Width (px)</label>
+                      <input
+                        type="number"
+                        min="160"
+                        max="1200"
+                        value={form.hero.right_image_max_width ?? 680}
+                        onChange={(e) => updateSection('hero', 'right_image_max_width', Number(e.target.value) || 680)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-1.5 text-sm bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Max Height (px)</label>
+                      <input
+                        type="number"
+                        min="120"
+                        max="900"
+                        value={form.hero.right_image_max_height ?? 500}
+                        onChange={(e) => updateSection('hero', 'right_image_max_height', Number(e.target.value) || 500)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-1.5 text-sm bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Horizontal Align</label>
+                      <select
+                        value={form.hero.right_image_align_x || 'center'}
+                        onChange={(e) => updateSection('hero', 'right_image_align_x', e.target.value)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-1.5 text-sm bg-white"
+                      >
+                        <option value="left">Left</option>
+                        <option value="center">Center</option>
+                        <option value="right">Right</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Vertical Position</label>
+                      <select
+                        value={form.hero.right_image_align_y || 'bottom'}
+                        onChange={(e) => updateSection('hero', 'right_image_align_y', e.target.value)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-1.5 text-sm bg-white"
+                      >
+                        <option value="top">Top</option>
+                        <option value="center">Center</option>
+                        <option value="bottom">Bottom (Lower)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <SpacingGrid
+                      label="Image Padding"
+                      values={{
+                        top: form.hero.right_image_padding_top,
+                        right: form.hero.right_image_padding_right,
+                        bottom: form.hero.right_image_padding_bottom,
+                        left: form.hero.right_image_padding_left
+                      }}
+                      onChange={(side, val) => updateSection('hero', `right_image_padding_${side}`, val)}
+                    />
+                    <SpacingGrid
+                      label="Image Margin"
+                      values={{
+                        top: form.hero.right_image_margin_top,
+                        right: form.hero.right_image_margin_right,
+                        bottom: form.hero.right_image_margin_bottom,
+                        left: form.hero.right_image_margin_left
+                      }}
+                      onChange={(side, val) => updateSection('hero', `right_image_margin_${side}`, val)}
+                    />
+                  </div>
+                </div>
+
+                {/* Mobile Responsive Layout & Image Settings */}
+                <div className="border border-[#E5E7EB] rounded-xl p-4 bg-[#F9FAFB] space-y-4">
+                  <div>
+                    <h4 className="text-sm font-semibold text-[#202124]">
+                      Mobile Responsive Settings (Hero Layout & Image)
+                    </h4>
+                    <p className="text-xs text-[#667085] mt-0.5">
+                      Separately configure where the hero image appears on mobile (before heading/description, above buttons, or below buttons) plus mobile size and spacing.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">
+                        Mobile Image Placement Order
+                      </label>
+                      <select
+                        value={form.hero.mobile_image_position || 'after_text_before_buttons'}
+                        onChange={(e) => updateSection('hero', 'mobile_image_position', e.target.value)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm bg-white"
+                      >
+                        <option value="before_text">Before Heading &amp; Description (Top)</option>
+                        <option value="after_text_before_buttons">After Description &amp; Above Buttons</option>
+                        <option value="after_highlights_before_buttons">After Highlights &amp; Above CTA Buttons</option>
+                        <option value="after_buttons">Below CTA Buttons (Bottom)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">
+                        Mobile Text Alignment
+                      </label>
+                      <select
+                        value={form.hero.mobile_text_align || 'left'}
+                        onChange={(e) => updateSection('hero', 'mobile_text_align', e.target.value)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm bg-white"
+                      >
+                        <option value="left">Left</option>
+                        <option value="center">Center</option>
+                        <option value="right">Right</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Mobile Max Width (px)</label>
+                      <input
+                        type="number"
+                        min="120"
+                        max="700"
+                        value={form.hero.mobile_right_image_max_width ?? 360}
+                        onChange={(e) => updateSection('hero', 'mobile_right_image_max_width', Number(e.target.value) || 360)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-1.5 text-sm bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Mobile Max Height (px)</label>
+                      <input
+                        type="number"
+                        min="100"
+                        max="600"
+                        value={form.hero.mobile_right_image_max_height ?? 260}
+                        onChange={(e) => updateSection('hero', 'mobile_right_image_max_height', Number(e.target.value) || 260)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-1.5 text-sm bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Mobile Image Align</label>
+                      <select
+                        value={form.hero.mobile_right_image_align_x || 'center'}
+                        onChange={(e) => updateSection('hero', 'mobile_right_image_align_x', e.target.value)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-1.5 text-sm bg-white"
+                      >
+                        <option value="left">Left</option>
+                        <option value="center">Center</option>
+                        <option value="right">Right</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <SpacingGrid
+                      label="Mobile Image Padding"
+                      values={{
+                        top: form.hero.mobile_right_image_padding_top,
+                        right: form.hero.mobile_right_image_padding_right,
+                        bottom: form.hero.mobile_right_image_padding_bottom,
+                        left: form.hero.mobile_right_image_padding_left
+                      }}
+                      onChange={(side, val) => updateSection('hero', `mobile_right_image_padding_${side}`, val)}
+                    />
+                    <SpacingGrid
+                      label="Mobile Image Margin"
+                      values={{
+                        top: form.hero.mobile_right_image_margin_top,
+                        right: form.hero.mobile_right_image_margin_right,
+                        bottom: form.hero.mobile_right_image_margin_bottom,
+                        left: form.hero.mobile_right_image_margin_left
+                      }}
+                      onChange={(side, val) => updateSection('hero', `mobile_right_image_margin_${side}`, val)}
+                    />
+                  </div>
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1">Text Alignment</label>
+                    <label className="block text-sm font-medium mb-1">Desktop Text Alignment</label>
                     <select
-                      value={form.hero.text_align || 'center'}
-                      onChange={(e) => updateSection('hero', 'text_align', e.target.value)}
+                      value={form.hero.desktop_text_align || 'left'}
+                      onChange={(e) => {
+                        updateSection('hero', 'desktop_text_align', e.target.value);
+                        updateSection('hero', 'text_align', e.target.value);
+                      }}
                       className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
                     >
                       <option value="left">Left</option>
@@ -760,6 +1038,129 @@ export default function Homepage() {
                       className="mt-2 h-20 w-full object-cover rounded border"
                     />
                   )}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-1">Desktop Background Size</label>
+                  <select
+                    value={form.hero.background_size || 'cover'}
+                    onChange={(e) => updateSection('hero', 'background_size', e.target.value)}
+                    className="w-full border border-[#E5E7EB] rounded-lg px-3.5 py-2 text-sm"
+                  >
+                    <option value="cover">Cover</option>
+                    <option value="contain">Contain</option>
+                  </select>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Desktop Pos X</label>
+                    <select
+                      value={form.hero.background_position_x || 'center'}
+                      onChange={(e) => updateSection('hero', 'background_position_x', e.target.value)}
+                      className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm"
+                    >
+                      <option value="left">Left</option>
+                      <option value="center">Center</option>
+                      <option value="right">Right</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Desktop Pos Y</label>
+                    <select
+                      value={form.hero.background_position_y || 'center'}
+                      onChange={(e) => updateSection('hero', 'background_position_y', e.target.value)}
+                      className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm"
+                    >
+                      <option value="top">Top</option>
+                      <option value="center">Center</option>
+                      <option value="bottom">Bottom</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border border-[#E5E7EB] rounded-xl p-4 bg-[#F9FAFB] space-y-4">
+                <div>
+                  <h4 className="text-sm font-semibold text-[#202124]">
+                    Mobile Responsive Background Settings
+                  </h4>
+                  <p className="text-xs text-[#667085] mt-0.5">
+                    Set separate background image, position, and size for mobile screens (falls back to desktop image if left blank).
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-[#475467] mb-1">
+                      Mobile Background Image (Optional)
+                    </label>
+                    <div className="flex items-center gap-3">
+                      <label className="inline-flex items-center gap-2 border border-[#E5E7EB] bg-white px-3.5 py-2 rounded-lg text-sm cursor-pointer hover:bg-gray-50">
+                        <Upload className="w-4 h-4" />
+                        <span>Upload Mobile BG</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => handleUpload(e, 'hero', 'mobile_background_image')}
+                        />
+                      </label>
+                      {form.hero.mobile_background_image && (
+                        <button
+                          type="button"
+                          onClick={() => updateSection('hero', 'mobile_background_image', '')}
+                          className="text-xs text-red-600 hover:underline"
+                        >
+                          Use Desktop Image
+                        </button>
+                      )}
+                    </div>
+                    {form.hero.mobile_background_image && (
+                      <img
+                        src={getMediaUrl(form.hero.mobile_background_image)}
+                        alt="Mobile background preview"
+                        className="mt-2 h-20 w-full object-cover rounded border"
+                      />
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Mobile BG Size</label>
+                      <select
+                        value={form.hero.mobile_background_size || 'cover'}
+                        onChange={(e) => updateSection('hero', 'mobile_background_size', e.target.value)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm bg-white"
+                      >
+                        <option value="cover">Cover</option>
+                        <option value="contain">Contain</option>
+                        <option value="auto">Auto</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Mobile Pos X</label>
+                      <select
+                        value={form.hero.mobile_background_position_x || 'center'}
+                        onChange={(e) => updateSection('hero', 'mobile_background_position_x', e.target.value)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm bg-white"
+                      >
+                        <option value="left">Left</option>
+                        <option value="25%">25%</option>
+                        <option value="center">Center</option>
+                        <option value="75%">75%</option>
+                        <option value="right">Right</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#475467] mb-1">Mobile Pos Y</label>
+                      <select
+                        value={form.hero.mobile_background_position_y || 'center'}
+                        onChange={(e) => updateSection('hero', 'mobile_background_position_y', e.target.value)}
+                        className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm bg-white"
+                      >
+                        <option value="top">Top</option>
+                        <option value="center">Center</option>
+                        <option value="bottom">Bottom</option>
+                      </select>
+                    </div>
+                  </div>
                 </div>
               </div>
             </>

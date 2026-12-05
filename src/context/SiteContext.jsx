@@ -16,7 +16,8 @@ const DEFAULT_HOMEPAGE = {
     heading: 'SKY TRACKER',
     subheading: 'EVENT ACTIVATION | DISTRIBUTION',
     description: '',
-    text_align: 'center',
+    text_align: 'left',
+    desktop_text_align: 'left',
     text_color: '#FFFFFF',
     background_color: '#000000',
     background_image: ''
@@ -34,15 +35,15 @@ const DEFAULT_HOMEPAGE = {
     visible: true,
     image_url: '',
     height: 160,
-    color: '#ED1725',
+    color: '#22C55E',
     position: 'bottom',
-    bottom_bg_color: '#ED1725'
+    bottom_bg_color: '#22C55E'
   },
   footer: {
     visible: true,
     copyright_text: 'Sky Tracker Limited © website 2012',
     description: '',
-    background_color: '#ED1725',
+    background_color: '#22C55E',
     text_color: '#FFFFFF',
     show_navigation: true
   }

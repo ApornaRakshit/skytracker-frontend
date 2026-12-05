@@ -58,37 +58,37 @@ function Login() {
         className="pointer-events-none absolute inset-0 bg-[#020711]/45"
       />
 
-      {/* Main 2-Column Content */}
-      <main className="relative z-10 w-full max-w-[1360px] mx-auto px-6 sm:px-10 py-8 lg:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        {/* Left Section: Branding & Heading (55-60%) */}
-        <div className="lg:col-span-7 flex flex-col justify-between gap-6 self-stretch py-2">
-          <div className="space-y-4 max-w-xl">
-            <BrandLogo />
+      {/* Top Bar */}
+      <header className="relative z-10 w-full max-w-[1360px] mx-auto px-6 sm:px-10 pt-6">
+        <BrandLogo />
+      </header>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight pt-2">
-              <span className="text-[#00E676]">AI</span>{' '}
-              <span className="text-white">Workspace Center</span>
-              <br />
-              <span className="bg-gradient-to-r from-[#00E676] via-[#00D9FF] to-[#1677FF] bg-clip-text text-transparent">
-                Admin Panel
-              </span>
-            </h1>
-            <p className="text-sm sm:text-base text-gray-300 max-w-md leading-relaxed">
-              Manage Your AI Workspace Platform with Ease and Power.
-            </p>
-          </div>
-          <div className="hidden lg:block h-44" aria-hidden="true" />
+      {/* Main Flex Content */}
+      <main className="relative z-10 w-full max-w-[1360px] mx-auto px-6 sm:px-10 py-6 flex-1 flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-20">
+        {/* Branding & Heading */}
+        <div className="text-center lg:text-left space-y-3 max-w-lg">
+          <h1 className="text-3xl sm:text-4xl lg:text-3xl font-bold leading-tight tracking-tight">
+            <span className="text-[#00E676]">AI</span>{' '}
+            <span className="text-white">Workspace Center</span>
+            <br />
+            <span className="bg-gradient-to-r from-[#00E676] via-[#00D9FF] to-[#1677FF] bg-clip-text text-transparent">
+              Admin Panel
+            </span>
+          </h1>
+          <p className="text-sm sm:text-base text-gray-300 max-w-md mx-auto lg:mx-0 leading-relaxed">
+            Manage Your AI Workspace Platform with Ease and Power.
+          </p>
         </div>
 
-        {/* Right Section: Glassmorphism Login Card (40-45%) */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+        {/* Glassmorphism Login Card */}
+        <div className="w-full max-w-[440px] flex justify-center">
           <div
-            className="w-full max-w-md p-[1.5px] rounded-2xl shadow-[0_0_50px_rgba(0,217,255,0.18)]"
+            className="w-full max-w-[440px] p-[1.5px] rounded-[22px] shadow-[0_0_50px_rgba(0,217,255,0.14)]"
             style={{
-              background: 'linear-gradient(135deg, #00E676 0%, #00D9FF 35%, #1677FF 70%, #A855F7 100%)'
+              background: 'linear-gradient(135deg, rgba(0,230,118,0.55) 0%, rgba(0,217,255,0.48) 35%, rgba(22,119,255,0.48) 70%, rgba(168,85,247,0.45) 100%)'
             }}
           >
-            <div className="bg-[#060D1C]/95 backdrop-blur-xl rounded-2xl p-6 sm:p-8 space-y-6">
+            <div className="bg-[#060D1C]/95 backdrop-blur-xl rounded-[20.5px] p-6 sm:p-8 space-y-6">
               <div className="text-center space-y-2">
                 <BrandLogo centered />
                 <h2 className="text-2xl font-bold text-white pt-2">Admin Login</h2>

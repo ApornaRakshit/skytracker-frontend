@@ -36,12 +36,7 @@ const DEFAULT_MAIL = {
 };
 
 const DEFAULT_THEME = {
-  home_bg: '#080808',
-  about_bg: '#3a3a3c',
-  clients_bg: '#3a3a3c',
-  contact_bg: '#3a3a3c',
   custom_bg: '#ffffff',
-  footer_bg: '#000000',
   navbar_bg: '#000000',
   navbar_glass: true,
   navbar_sticky: true
@@ -53,6 +48,10 @@ const DEFAULT_CONTACT_PAGE = {
   show_form: true,
   show_cards: true,
   show_map: true,
+  background_color: '#3a3a3c',
+  accent_color: '#22C55E',
+  card_bg_color: '#151515',
+  card_border_color: '#333333',
   hero_title: "LET'S TALK",
   hero_subtitle: "LET'S CREATE SOMETHING GREAT.",
   hero_description:
@@ -160,26 +159,20 @@ export default function Settings() {
             </label>
 
             <div className="pt-5 border-t border-[#E5E7EB] space-y-4">
-              <h4 className="text-sm font-semibold text-[#202124]">Page & Footer Background Colors</h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {[
-                  ['Home Page', 'home_bg'],
-                  ['About Us', 'about_bg'],
-                  ['Clients', 'clients_bg'],
-                  ['Contact Us', 'contact_bg'],
-                  ['Custom Pages', 'custom_bg'],
-                  ['Footer', 'footer_bg']
-                ].map(([label, key]) => (
-                  <div key={key} className="flex items-center justify-between border border-[#E5E7EB] rounded-lg px-3 py-2">
-                    <span className="text-xs font-medium text-[#202124]">{label}</span>
-                    <input
-                      type="color"
-                      value={theme[key] || '#000000'}
-                      onChange={(e) => setTheme({ ...theme, [key]: e.target.value })}
-                      className="w-8 h-7 rounded cursor-pointer border-0 bg-transparent"
-                    />
-                  </div>
-                ))}
+              <div>
+                <h4 className="text-sm font-semibold text-[#202124]">Custom Pages Default Background</h4>
+                <p className="text-xs text-[#667085] mt-0.5">
+                  Home, About, Clients/Partners, and Contact page colors are managed directly inside each page&apos;s own manager.
+                </p>
+              </div>
+              <div className="flex items-center justify-between max-w-xs border border-[#E5E7EB] rounded-lg px-3 py-2">
+                <span className="text-xs font-medium text-[#202124]">Custom Pages Background</span>
+                <input
+                  type="color"
+                  value={theme.custom_bg || '#ffffff'}
+                  onChange={(e) => setTheme({ ...theme, custom_bg: e.target.value })}
+                  className="w-8 h-7 rounded cursor-pointer border-0 bg-transparent"
+                />
               </div>
             </div>
 
@@ -290,6 +283,24 @@ export default function Settings() {
                   onChange={(e) => setContactPage({ ...contactPage, hero_description: e.target.value })}
                   className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3.5 py-2.5 text-sm text-[#202124] outline-none"
                 />
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                {[
+                  ['Page Background', 'background_color', '#3a3a3c'],
+                  ['Accent Color', 'accent_color', '#22C55E'],
+                  ['Card Background', 'card_bg_color', '#151515'],
+                  ['Card Border', 'card_border_color', '#333333']
+                ].map(([label, key, fallback]) => (
+                  <div key={key} className="flex items-center justify-between border border-[#E5E7EB] rounded-lg px-3 py-2 bg-[#F9FAFB]">
+                    <span className="text-xs font-medium text-[#202124]">{label}</span>
+                    <input
+                      type="color"
+                      value={contactPage[key] || fallback}
+                      onChange={(e) => setContactPage({ ...contactPage, [key]: e.target.value })}
+                      className="w-8 h-7 rounded cursor-pointer border-0 bg-transparent"
+                    />
+                  </div>
+                ))}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {(contactPage.cards || []).map((card, idx) => (

@@ -14,7 +14,7 @@ export default function AboutBlock({ data, defaultIcon = 'Target' }) {
   if (!data || data.visible === false) return null;
 
   const IconComponent = ICON_MAP[data.icon] || ICON_MAP[defaultIcon] || Target;
-  const iconColor = data.icon_color || '#ED1725';
+  const iconColor = data.icon_color || '#22C55E';
   const textColor = data.text_color || '#FFFFFF';
   const paragraphs = Array.isArray(data.paragraphs) ? data.paragraphs : [];
 

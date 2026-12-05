@@ -15,7 +15,32 @@ export default function Clients() {
     heading_prefix: 'OUR',
     heading_highlight: 'CLIENTS',
     portfolio_label: 'CLIENT PORTFOLIO',
-    trusted_label: 'TRUSTED PARTNERS'
+    trusted_label: 'TRUSTED PARTNERS',
+    page_bg_color: '#3a3a3c',
+    accent_color: '#22C55E',
+    card_bg_color: '#171717',
+    card_border_color: '#363636',
+    card_hover_bg_color: '#202020',
+    card_hover_border_color: '#22C55E',
+    card_border_mode: 'right_bottom',
+    card_border_width: 1,
+    card_border_top: false,
+    card_border_right: true,
+    card_border_bottom: true,
+    card_border_left: false,
+    hover_border_style: 'solid',
+    hover_border_mode: 'right_bottom',
+    hover_border_width: 2,
+    hover_border_top: false,
+    hover_border_right: true,
+    hover_border_bottom: true,
+    hover_border_left: false,
+    hover_gradient_start: '#22C55E',
+    hover_gradient_end: '#00D9FF',
+    hover_gradient_angle: 135,
+    grid_columns: 7,
+    card_min_height: 135,
+    logo_max_height: 58
   });
   const [savingLabels, setSavingLabels] = useState(false);
   const [labelsSaved, setLabelsSaved] = useState(false);
@@ -41,11 +66,18 @@ export default function Clients() {
     e.preventDefault();
     setSavingLabels(true);
     setLabelsSaved(false);
+    const normalizedLabels = {
+      ...labels,
+      card_border_width: labels.card_border_width === '' ? 0 : Math.max(0, Number(labels.card_border_width ?? 1)),
+      hover_border_width: labels.hover_border_width === '' ? 0 : Math.max(0, Number(labels.hover_border_width ?? 2)),
+      hover_gradient_angle: labels.hover_gradient_angle === '' ? 135 : Number(labels.hover_gradient_angle ?? 135)
+    };
     try {
       await api.put('/admin/settings', {
         group: 'clients',
-        settings: { clients: labels }
+        settings: { clients: normalizedLabels }
       });
+      setLabels(normalizedLabels);
       setLabelsSaved(true);
       setTimeout(() => setLabelsSaved(false), 3000);
     } finally {
@@ -193,13 +225,243 @@ export default function Clients() {
             />
           </div>
         </div>
+
+        {/* Page & Card Appearance */}
+        <div className="pt-4 border-t border-[#E5E7EB] space-y-3">
+          <h4 className="text-xs font-semibold text-[#202124] uppercase tracking-wider">
+            Page &amp; Card Appearance
+          </h4>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {[
+              ['Page Background', 'page_bg_color', '#3a3a3c'],
+              ['Accent / Highlight', 'accent_color', '#22C55E'],
+              ['Card Background', 'card_bg_color', '#171717'],
+              ['Card Border', 'card_border_color', '#363636'],
+              ['Hover Card BG', 'card_hover_bg_color', '#202020'],
+              ['Hover Border', 'card_hover_border_color', '#22C55E']
+            ].map(([labelText, key, fallback]) => (
+              <div
+                key={key}
+                className="flex items-center justify-between gap-2 border border-[#E5E7EB] rounded-lg px-3 py-2 bg-[#F9FAFB]"
+              >
+                <span className="text-xs font-medium text-[#202124]">{labelText}</span>
+                <input
+                  type="color"
+                  value={labels[key] || fallback}
+                  onChange={(e) => setLabels({ ...labels, [key]: e.target.value })}
+                  className="w-7 h-7 rounded cursor-pointer border-0 bg-transparent shrink-0"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-xs font-medium text-[#667085] mb-1">Desktop Grid Columns</label>
+              <select
+                value={labels.grid_columns ?? 7}
+                onChange={(e) => setLabels({ ...labels, grid_columns: Number(e.target.value) })}
+                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+              >
+                {[3, 4, 5, 6, 7, 8].map((n) => (
+                  <option key={n} value={n}>{n} Columns</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#667085] mb-1">Card Min Height (px)</label>
+              <input
+                type="number"
+                min="80"
+                max="300"
+                value={labels.card_min_height ?? 135}
+                onChange={(e) => setLabels({ ...labels, card_min_height: Number(e.target.value) || 135 })}
+                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#667085] mb-1">Logo Max Height (px)</label>
+              <input
+                type="number"
+                min="24"
+                max="180"
+                value={labels.logo_max_height ?? 58}
+                onChange={(e) => setLabels({ ...labels, logo_max_height: Number(e.target.value) || 58 })}
+                className="w-full bg-[#FFFFFF] border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-3 py-2 text-sm text-[#202124] outline-none"
+              />
+            </div>
+          </div>
+
+          {/* Card & Hover Border Controls */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div className="p-3.5 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] space-y-3">
+              <div className="text-xs font-semibold text-[#202124]">Default Card Borders</div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[11px] font-medium text-[#667085] mb-1">Border Sides</label>
+                  <select
+                    value={labels.card_border_mode || 'right_bottom'}
+                    onChange={(e) => setLabels({ ...labels, card_border_mode: e.target.value })}
+                    className="w-full bg-white border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-2.5 py-1.5 text-xs text-[#202124] outline-none"
+                  >
+                    <option value="right_bottom">Right &amp; Bottom Only</option>
+                    <option value="all">All 4 Sides</option>
+                    <option value="custom">Custom Sides</option>
+                    <option value="none">No Border</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-medium text-[#667085] mb-1">Thickness (px)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="6"
+                    value={labels.card_border_width ?? 1}
+                    onChange={(e) =>
+                      setLabels({
+                        ...labels,
+                        card_border_width: e.target.value === '' ? '' : Math.max(0, Number(e.target.value))
+                      })
+                    }
+                    className="w-full bg-white border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-2.5 py-1.5 text-xs text-[#202124] outline-none"
+                  />
+                </div>
+              </div>
+              {labels.card_border_mode === 'custom' && (
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  {[
+                    ['Top', 'card_border_top'],
+                    ['Right', 'card_border_right'],
+                    ['Bottom', 'card_border_bottom'],
+                    ['Left', 'card_border_left']
+                  ].map(([sideLabel, key]) => (
+                    <label key={key} className="inline-flex items-center gap-1.5 text-xs text-[#202124] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(labels[key])}
+                        onChange={(e) => setLabels({ ...labels, [key]: e.target.checked })}
+                        className="rounded border-gray-300"
+                      />
+                      {sideLabel}
+                    </label>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="p-3.5 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] space-y-3">
+              <div className="text-xs font-semibold text-[#202124]">Hover Border (Solid / Linear Gradient)</div>
+              <div className="grid grid-cols-3 gap-2">
+                <div>
+                  <label className="block text-[11px] font-medium text-[#667085] mb-1">Style</label>
+                  <select
+                    value={labels.hover_border_style || 'solid'}
+                    onChange={(e) => setLabels({ ...labels, hover_border_style: e.target.value })}
+                    className="w-full bg-white border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-2 py-1.5 text-xs text-[#202124] outline-none"
+                  >
+                    <option value="solid">Solid Color</option>
+                    <option value="gradient">Linear Gradient</option>
+                    <option value="none">None</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-medium text-[#667085] mb-1">Hover Sides</label>
+                  <select
+                    value={labels.hover_border_mode || 'right_bottom'}
+                    onChange={(e) => setLabels({ ...labels, hover_border_mode: e.target.value })}
+                    className="w-full bg-white border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-2 py-1.5 text-xs text-[#202124] outline-none"
+                  >
+                    <option value="right_bottom">Right &amp; Bottom</option>
+                    <option value="all">All 4 Sides</option>
+                    <option value="custom">Custom Sides</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-medium text-[#667085] mb-1">Width (px)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="8"
+                    value={labels.hover_border_width ?? 2}
+                    onChange={(e) =>
+                      setLabels({
+                        ...labels,
+                        hover_border_width: e.target.value === '' ? '' : Math.max(0, Number(e.target.value))
+                      })
+                    }
+                    className="w-full bg-white border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-2 py-1.5 text-xs text-[#202124] outline-none"
+                  />
+                </div>
+              </div>
+              {labels.hover_border_mode === 'custom' && (
+                <div className="flex flex-wrap items-center gap-3">
+                  {[
+                    ['Top', 'hover_border_top'],
+                    ['Right', 'hover_border_right'],
+                    ['Bottom', 'hover_border_bottom'],
+                    ['Left', 'hover_border_left']
+                  ].map(([sideLabel, key]) => (
+                    <label key={key} className="inline-flex items-center gap-1.5 text-xs text-[#202124] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(labels[key])}
+                        onChange={(e) => setLabels({ ...labels, [key]: e.target.checked })}
+                        className="rounded border-gray-300"
+                      />
+                      {sideLabel}
+                    </label>
+                  ))}
+                </div>
+              )}
+              {labels.hover_border_style === 'gradient' && (
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  <div className="flex items-center justify-between border border-[#E5E7EB] rounded-lg px-2 py-1 bg-white">
+                    <span className="text-[11px] text-[#475467]">Start</span>
+                    <input
+                      type="color"
+                      value={labels.hover_gradient_start || '#22C55E'}
+                      onChange={(e) => setLabels({ ...labels, hover_gradient_start: e.target.value })}
+                      className="w-6 h-6 cursor-pointer border-0 bg-transparent"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between border border-[#E5E7EB] rounded-lg px-2 py-1 bg-white">
+                    <span className="text-[11px] text-[#475467]">End</span>
+                    <input
+                      type="color"
+                      value={labels.hover_gradient_end || '#00D9FF'}
+                      onChange={(e) => setLabels({ ...labels, hover_gradient_end: e.target.value })}
+                      className="w-6 h-6 cursor-pointer border-0 bg-transparent"
+                    />
+                  </div>
+                  <div>
+                    <input
+                      type="number"
+                      min="0"
+                      max="360"
+                      value={labels.hover_gradient_angle ?? 135}
+                      onChange={(e) =>
+                        setLabels({
+                          ...labels,
+                          hover_gradient_angle: e.target.value === '' ? '' : Number(e.target.value)
+                        })
+                      }
+                      placeholder="Angle°"
+                      title="Gradient Angle (deg)"
+                      className="w-full h-full bg-white border border-[#E5E7EB] focus:border-[#22C55E] rounded-lg px-2 py-1 text-xs text-[#202124] outline-none"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
         <button
           type="submit"
           disabled={savingLabels}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#22C55E] hover:bg-[#16A34A] text-white transition disabled:opacity-60"
         >
           <Save className="w-3.5 h-3.5" />
-          {savingLabels ? 'Saving...' : 'Save Labels'}
+          {savingLabels ? 'Saving...' : 'Save Page Settings'}
         </button>
       </form>
 

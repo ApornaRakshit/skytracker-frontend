@@ -76,7 +76,7 @@ function SiteHeader({ overrideHeader, overrideSocial }) {
               style={{
                 width: `${logoWidth}px`,
                 height: `${logoHeight}px`,
-                backgroundColor: '#ED1725',
+                backgroundColor: '#22C55E',
                 borderRadius: '6px',
                 display: 'flex',
                 alignItems: 'center',

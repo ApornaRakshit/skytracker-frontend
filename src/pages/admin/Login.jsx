@@ -78,17 +78,18 @@ function Login() {
         aria-hidden="true"
       />
 
+      {/* Top Bar */}
+      <header className="aw-login-topbar">
+        <BrandLogo />
+      </header>
+
       {/* Main Content */}
       <main className="aw-login-main">
 
-        {/* LEFT SECTION */}
+        {/* CENTERED HEADING */}
         <section className="aw-login-brand">
 
           <div className="aw-login-copy">
-
-            <div className="aw-login-main-logo">
-              <BrandLogo />
-            </div>
 
             <div className="aw-login-heading-wrap">
 
@@ -110,16 +111,9 @@ function Login() {
 
           </div>
 
-          {/* Background AI illustration is already inside loginImg.png.
-              Keep this area free of additional text and images. */}
-          <div
-            className="aw-login-visual-space"
-            aria-hidden="true"
-          />
-
         </section>
 
-        {/* RIGHT SECTION */}
+        {/* CENTERED LOGIN CARD */}
         <section className="aw-login-form-area">
 
           <div className="aw-login-card-border">

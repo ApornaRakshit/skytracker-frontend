@@ -116,7 +116,7 @@ export default function Dashboard() {
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#ED1725] hover:bg-[#CB1220] text-sm font-medium text-white"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#22C55E] hover:bg-[#16A34A] text-sm font-medium text-white"
           >
             <ExternalLink className="w-4 h-4" />
             Visit Website
@@ -139,11 +139,11 @@ export default function Dashboard() {
             <Link
               key={card.title}
               to={card.to}
-              className="bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#ED1725]/40 rounded-xl p-5 shadow-xs transition group"
+              className="bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#22C55E]/40 rounded-xl p-5 shadow-xs transition group"
             >
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-[#667085]">{card.title}</span>
-                <div className="w-10 h-10 rounded-lg bg-[#ED1725]/10 text-[#ED1725] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-[#22C55E]/10 text-[#22C55E] flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
               </div>
@@ -162,7 +162,7 @@ export default function Dashboard() {
         <div className="lg:col-span-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-6 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-[#202124]">Recent Contact Messages</h3>
-            <Link to="/admin/messages" className="text-sm font-medium text-[#ED1725] hover:underline">
+            <Link to="/admin/messages" className="text-sm font-medium text-[#22C55E] hover:underline">
               View All
             </Link>
           </div>
@@ -222,25 +222,25 @@ export default function Dashboard() {
                 to="/admin/pages"
                 className="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-[#E5E7EB] hover:bg-[#F5F6F8] text-sm font-medium text-[#202124]"
               >
-                <Plus className="w-4 h-4 text-[#ED1725]" /> Create New Page
+                <Plus className="w-4 h-4 text-[#22C55E]" /> Create New Page
               </Link>
               <Link
                 to="/admin/clients"
                 className="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-[#E5E7EB] hover:bg-[#F5F6F8] text-sm font-medium text-[#202124]"
               >
-                <Users className="w-4 h-4 text-[#ED1725]" /> Add Client Logo
+                <Users className="w-4 h-4 text-[#22C55E]" /> Add Client Logo
               </Link>
               <Link
                 to="/admin/media"
                 className="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-[#E5E7EB] hover:bg-[#F5F6F8] text-sm font-medium text-[#202124]"
               >
-                <Image className="w-4 h-4 text-[#ED1725]" /> Upload Media
+                <Image className="w-4 h-4 text-[#22C55E]" /> Upload Media
               </Link>
               <Link
                 to="/admin/settings"
                 className="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-[#E5E7EB] hover:bg-[#F5F6F8] text-sm font-medium text-[#202124]"
               >
-                <Settings className="w-4 h-4 text-[#ED1725]" /> Website Settings
+                <Settings className="w-4 h-4 text-[#22C55E]" /> Website Settings
               </Link>
             </div>
           </div>

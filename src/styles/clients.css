@@ -19,7 +19,7 @@
   background: linear-gradient(
     90deg,
     #080808 0%,
-    #22C55E 50%,
+    var(--clients-accent, #22C55E) 50%,
     #080808 100%
   );
 }
@@ -86,7 +86,7 @@
 }
 
 .clients-breadcrumb a:hover {
-  color: #22C55E;
+  color: var(--clients-accent, #22C55E);
 }
 
 .clients-breadcrumb span {
@@ -115,9 +115,9 @@
 .clients-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  border-top: 1px solid #363636;
-  border-left: 1px solid #363636;
+  grid-template-columns: repeat(var(--clients-cols, 7), minmax(0, 1fr));
+  border-top: var(--clients-grid-top, 0px) solid var(--clients-card-border, #363636);
+  border-left: var(--clients-grid-left, 0px) solid var(--clients-card-border, #363636);
   position: relative;
   z-index: 2;
 }
@@ -128,27 +128,47 @@
   position: relative;
   overflow: hidden;
   min-width: 0;
-  min-height: 135px;
+  min-height: var(--clients-card-min-h, 135px);
   padding: 22px 15px;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  background: #171717;
+  background: var(--clients-card-bg, #171717);
 
-  border-right: 1px solid #363636;
-  border-bottom: 1px solid #363636;
+  border-top: var(--clients-cell-top, 0px) solid var(--clients-card-border, #363636);
+  border-right: var(--clients-cell-right, 1px) solid var(--clients-card-border, #363636);
+  border-bottom: var(--clients-cell-bottom, 1px) solid var(--clients-card-border, #363636);
+  border-left: var(--clients-cell-left, 0px) solid var(--clients-card-border, #363636);
 
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease;
+  transition: background 0.3s ease;
+}
+
+.client-logo-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  padding-top: var(--clients-hover-top, 0px);
+  padding-right: var(--clients-hover-right, 2px);
+  padding-bottom: var(--clients-hover-bottom, 2px);
+  padding-left: var(--clients-hover-left, 0px);
+  background: var(--clients-hover-border-bg, #22C55E);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.25s ease;
 }
 
 .client-logo-cell:hover {
-  background: #202020;
-  border-right-color: #22C55E;
-  border-bottom-color: #22C55E;
+  background: var(--clients-card-hover-bg, #202020);
+  z-index: 5;
+}
+
+.client-logo-cell:hover::after {
+  opacity: 1;
 }
 
 /* Actual Client Logo Images */
@@ -156,7 +176,7 @@
 .client-logo-image {
   display: block;
   max-width: 85%;
-  max-height: 58px;
+  max-height: var(--clients-logo-max-h, 58px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -232,7 +252,7 @@
 
 @media (max-width: 1100px) {
   .clients-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(min(var(--clients-cols, 7), 5), minmax(0, 1fr));
   }
 
   .clients-heading span {

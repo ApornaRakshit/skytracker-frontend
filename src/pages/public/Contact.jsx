@@ -20,7 +20,13 @@ export default function Contact() {
   const { settings } = useSite();
   const general = settings.general || {};
   const social = settings.social || {};
+  const theme = settings.theme || {};
   const contactPage = settings.contact_page || {};
+
+  const pageBgColor = contactPage.background_color || theme.contact_bg || '#3a3a3c';
+  const accentColor = contactPage.accent_color || '#22C55E';
+  const cardBgColor = contactPage.card_bg_color || '#151515';
+  const cardBorderColor = contactPage.card_border_color || '#333333';
 
   const defaultCards = [
     {
@@ -87,25 +93,28 @@ export default function Contact() {
   const socialEntries = Object.entries(social).filter(([, url]) => Boolean(url));
 
   return (
-    <div className="min-h-screen bg-[#3a3a3c] text-[#FFFFFF] pt-14 pb-52 sm:pb-56 px-4 sm:px-6 lg:px-8">
+    <div
+      className="min-h-screen text-[#FFFFFF] pt-14 pb-52 sm:pb-56 px-4 sm:px-6 lg:px-8"
+      style={{ backgroundColor: pageBgColor }}
+    >
       <div className="max-w-6xl mx-auto space-y-14">
         {/* 1. Contact Hero */}
         {contactPage.show_hero !== false && (
-        <div className="space-y-4 border-b border-[#333333] pb-10">
+        <div className="space-y-4 pb-10" style={{ borderBottom: `1px solid ${cardBorderColor}` }}>
           <div className="text-xs uppercase tracking-widest text-[#AAAAAA]">
             <Link to="/" className="hover:text-[#FFFFFF] transition">
               Home
             </Link>
-            <span className="mx-2 text-[#22C55E]">/</span>
+            <span className="mx-2" style={{ color: accentColor }}>/</span>
             <span className="text-[#FFFFFF]">Contact</span>
           </div>
 
-          <div className="w-12 h-1 bg-[#22C55E]" />
+          <div className="w-12 h-1" style={{ backgroundColor: accentColor }} />
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#FFFFFF]">
-            {contactPage.hero_title || "LET'S TALK"}<span className="text-[#22C55E]">.</span>
+            {contactPage.hero_title || "LET'S TALK"}<span style={{ color: accentColor }}>.</span>
           </h1>
-          <h2 className="text-lg sm:text-xl font-semibold tracking-wide text-[#22C55E] uppercase">
+          <h2 className="text-lg sm:text-xl font-semibold tracking-wide uppercase" style={{ color: accentColor }}>
             {contactPage.hero_subtitle || "LET'S CREATE SOMETHING GREAT."}
           </h2>
           <p className="text-sm sm:text-base text-[#AAAAAA] max-w-2xl leading-relaxed">
@@ -121,14 +130,17 @@ export default function Contact() {
           {/* Contact Information */}
           {contactPage.show_info !== false && (
           <div className={contactPage.show_form !== false ? 'md:col-span-5 space-y-6' : 'md:col-span-12 space-y-6'}>
-            <div className="bg-[#151515] border border-[#333333] rounded-xl p-6 sm:p-7 space-y-5">
+            <div
+              className="rounded-xl p-6 sm:p-7 space-y-5"
+              style={{ backgroundColor: cardBgColor, border: `1px solid ${cardBorderColor}` }}
+            >
               <h3 className="text-lg font-bold text-[#FFFFFF] tracking-wide uppercase">
                 Contact Information
               </h3>
 
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3.5">
-                  <Mail className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 shrink-0 mt-0.5" style={{ color: accentColor }} />
                   <div>
                     <div className="text-xs text-[#AAAAAA] uppercase tracking-wider">Email</div>
                     <div className="text-[#FFFFFF] font-medium mt-0.5">
@@ -138,7 +150,7 @@ export default function Contact() {
                 </div>
                 {general.phone && (
                   <div className="flex items-start gap-3.5">
-                    <Phone className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5" />
+                    <Phone className="w-5 h-5 shrink-0 mt-0.5" style={{ color: accentColor }} />
                     <div>
                       <div className="text-xs text-[#AAAAAA] uppercase tracking-wider">Phone</div>
                       <div className="text-[#FFFFFF] font-medium mt-0.5">{general.phone}</div>
@@ -147,7 +159,7 @@ export default function Contact() {
                 )}
                 {general.address && (
                   <div className="flex items-start gap-3.5">
-                    <MapPin className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5" />
+                    <MapPin className="w-5 h-5 shrink-0 mt-0.5" style={{ color: accentColor }} />
                     <div>
                       <div className="text-xs text-[#AAAAAA] uppercase tracking-wider">Office Address</div>
                       <div className="text-[#FFFFFF] font-medium mt-0.5">{general.address}</div>
@@ -156,7 +168,7 @@ export default function Contact() {
                 )}
                 {general.business_hours && (
                   <div className="flex items-start gap-3.5">
-                    <Clock className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5" />
+                    <Clock className="w-5 h-5 shrink-0 mt-0.5" style={{ color: accentColor }} />
                     <div>
                       <div className="text-xs text-[#AAAAAA] uppercase tracking-wider">Business Hours</div>
                       <div className="text-[#FFFFFF] font-medium mt-0.5">{general.business_hours}</div>
@@ -166,7 +178,7 @@ export default function Contact() {
               </div>
 
               {socialEntries.length > 0 && (
-                <div className="pt-4 border-t border-[#333333]">
+                <div className="pt-4" style={{ borderTop: `1px solid ${cardBorderColor}` }}>
                   <div className="text-xs text-[#AAAAAA] uppercase tracking-wider mb-3">
                     Follow Us
                   </div>
@@ -177,9 +189,10 @@ export default function Contact() {
                         href={url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#080808] border border-[#333333] hover:border-[#22C55E] text-xs font-medium text-[#FFFFFF] capitalize transition"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#080808] text-xs font-medium text-[#FFFFFF] capitalize transition"
+                        style={{ border: `1px solid ${cardBorderColor}` }}
                       >
-                        <Globe className="w-3.5 h-3.5 text-[#22C55E]" />
+                        <Globe className="w-3.5 h-3.5" style={{ color: accentColor }} />
                         {platform}
                       </a>
                     ))}
@@ -195,7 +208,8 @@ export default function Contact() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className={`${contactPage.show_info !== false ? 'md:col-span-7' : 'md:col-span-12'} bg-[#151515] border border-[#333333] rounded-xl p-6 sm:p-8 space-y-5`}
+            className={`${contactPage.show_info !== false ? 'md:col-span-7' : 'md:col-span-12'} rounded-xl p-6 sm:p-8 space-y-5`}
+            style={{ backgroundColor: cardBgColor, border: `1px solid ${cardBorderColor}` }}
           >
             <h3 className="text-lg font-bold text-[#FFFFFF] tracking-wide uppercase">
               Send a Message
@@ -282,7 +296,8 @@ export default function Contact() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full flex items-center justify-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] disabled:opacity-50 text-[#FFFFFF] py-3.5 rounded-lg font-semibold text-sm uppercase tracking-wider transition"
+              className="w-full flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-50 text-[#FFFFFF] py-3.5 rounded-lg font-semibold text-sm uppercase tracking-wider transition"
+              style={{ backgroundColor: accentColor }}
             >
               <Send className="w-4 h-4" />
               {submitting ? 'Sending...' : 'Send Message'}
@@ -300,9 +315,10 @@ export default function Contact() {
             return (
               <div
                 key={idx}
-                className="bg-[#151515] border border-[#333333] hover:border-[#22C55E]/60 rounded-xl p-6 space-y-2.5 transition"
+                className="rounded-xl p-6 space-y-2.5 transition"
+                style={{ backgroundColor: cardBgColor, border: `1px solid ${cardBorderColor}` }}
               >
-                <Icon className="w-5 h-5 text-[#22C55E]" />
+                <Icon className="w-5 h-5" style={{ color: accentColor }} />
                 <h4 className="text-base font-semibold text-[#FFFFFF]">{item.title}</h4>
                 <p className="text-xs text-[#AAAAAA] leading-relaxed">{item.desc}</p>
               </div>
@@ -313,7 +329,7 @@ export default function Contact() {
 
         {/* 5. Location */}
         {contactPage.show_map !== false && general.address && (
-          <div className="bg-[#151515] border border-[#333333] rounded-xl overflow-hidden">
+          <div className="rounded-xl overflow-hidden" style={{ backgroundColor: cardBgColor, border: `1px solid ${cardBorderColor}` }}>
             <iframe
               title="Office Location"
               src={`https://maps.google.com/maps?q=${encodeURIComponent(general.address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}

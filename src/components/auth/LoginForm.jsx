@@ -150,7 +150,7 @@ export default function LoginForm({
       {/* Email */}
       <LoginInput
         id="admin-email"
-        label=""
+        label="Email Address"
         type="email"
         value={email}
         onChange={(e) => {
@@ -161,7 +161,7 @@ export default function LoginForm({
             email: ''
           }));
         }}
-        placeholder="Email Address"
+        placeholder="admin@skytrackerbd.com"
         icon={Mail}
         autoComplete="username"
         required
@@ -171,7 +171,7 @@ export default function LoginForm({
       {/* Password */}
       <PasswordInput
         id="admin-password"
-        label=""
+        label="Password"
         value={password}
         onChange={(e) => {
           setPassword(e.target.value);
@@ -181,7 +181,7 @@ export default function LoginForm({
             password: ''
           }));
         }}
-        placeholder="Password"
+        placeholder="Enter your password"
         error={fieldErrors.password}
       />
 
@@ -215,31 +215,29 @@ export default function LoginForm({
       </div>
 
       {/* Login Button */}
-      <button
-        type="submit"
-        disabled={submitting}
-        className="aw-login-button"
-        aria-busy={submitting}
-      >
-
-        {submitting ? (
-          <>
-            <Loader2
-              size={19}
-              className="aw-button-spinner"
-            />
-
-            Signing in...
-          </>
-        ) : (
-          <>
-            <LogIn size={19} />
-
-            Login
-          </>
-        )}
-
-      </button>
+      <div className="aw-login-submit-wrap">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="aw-login-button"
+          aria-busy={submitting}
+        >
+          {submitting ? (
+            <>
+              <Loader2
+                size={17}
+                className="aw-button-spinner"
+              />
+              <span>Signing in...</span>
+            </>
+          ) : (
+            <>
+              <LogIn size={17} />
+              <span>Login</span>
+            </>
+          )}
+        </button>
+      </div>
 
       {forgotOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
@@ -316,18 +314,20 @@ export default function LoginForm({
                 </>
               )}
 
-              <button
-                type="button"
-                onClick={handleForgotSubmit}
-                disabled={fpLoading}
-                className="w-full py-2.5 rounded-lg font-semibold text-sm bg-gradient-to-r from-[#00E676] via-[#00D9FF] to-[#A855F7] text-white hover:opacity-95 transition disabled:opacity-60"
-              >
-                {fpLoading
-                  ? 'Please wait...'
-                  : resetToken || smtpEnabled === 0
-                    ? 'Update Password'
-                    : 'Send Reset Link'}
-              </button>
+              <div className="pt-1 flex justify-center">
+                <button
+                  type="button"
+                  onClick={handleForgotSubmit}
+                  disabled={fpLoading}
+                  className="min-w-[180px] px-7 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#00c864] via-[#00b8d9] to-[#2563eb] text-white shadow-lg shadow-cyan-500/20 hover:opacity-95 transition disabled:opacity-60"
+                >
+                  {fpLoading
+                    ? 'Please wait...'
+                    : resetToken || smtpEnabled === 0
+                      ? 'Update Password'
+                      : 'Send Reset Link'}
+                </button>
+              </div>
             </div>
           </div>
         </div>
